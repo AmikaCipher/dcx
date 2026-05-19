@@ -1,0 +1,36 @@
+---
+import Section from '../ui/Section.astro';
+import Button from '../ui/Button.astro';
+import Reveal from '../ui/Reveal.astro';
+import BlogGrid from '../blocks/BlogGrid.astro';
+import { mapPostsToBlogCards } from '../../lib/block-mappers';
+import { resolveCta } from '../../lib/cta';
+import type { Dictionary } from '../../types/dictionary';
+import type { PostListItem } from '../../lib/cms';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  dict: Dictionary;
+  lang: Lang;
+  posts: PostListItem[];
+}
+
+const { dict, lang, posts } = Astro.props;
+const locale = 'en-US';
+const blogPosts = mapPostsToBlogCards(posts);
+const strip = dict.insightsPreview;
+const viewMore = resolveCta(strip.viewMore, lang);
+---
+
+<Section id="insights" eyebrow={strip.eyebrow} title={strip.title}>
+  <Reveal>
+    <BlogGrid posts={blogPosts.slice(0, 6)} locale={locale} />
+  </Reveal>
+  {viewMore && (
+    <Reveal delay={2} class="mt-10 text-center">
+      <Button href={viewMore.href} variant="secondary">
+        {viewMore.label}
+      </Button>
+    </Reveal>
+  )}
+</Section>

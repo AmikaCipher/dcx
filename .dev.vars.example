@@ -1,0 +1,27 @@
+# =============================================================================
+# Wrangler / Cloudflare Pages — LOCAL ONLY (contact API on :8788)
+# Copy to .dev.vars (gitignored). Guide: docs/CONFIGURATION.md
+# =============================================================================
+
+PUBLIC_SANITY_PROJECT_ID=
+PUBLIC_SANITY_DATASET=production
+
+# Load form settings from Sanity
+SANITY_API_READ_TOKEN=
+
+# Save inquiries to Studio → Form submissions (Editor token)
+SANITY_API_WRITE_TOKEN=
+# Local alternative if you only have a preview token:
+# SANITY_API_PREVIEW_TOKEN=
+
+# Used when Sanity home.contact.formSettings is not set yet
+# One or more addresses, comma-separated
+CONTACT_FALLBACK_RECIPIENT=contact@dcxsystem.com
+
+# Optional — email via Resend (skip if Studio: Send email = off)
+# RESEND_API_KEY=
+# CONTACT_FROM_EMAIL=DCX System <noreply@dcxsystem.com>
+
+# Optional — only if enabled in Sanity + widget on form
+# PUBLIC_TURNSTILE_SITE_KEY=
+# TURNSTILE_SECRET_KEY=

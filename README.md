@@ -1,43 +1,58 @@
-# Astro Starter Kit: Minimal
+# DCX System
 
-```sh
-npm create astro@latest -- --template minimal
+Marketing site for DCX System — **Astro 6** (static) + **Tailwind CSS** + **Sanity CMS**, deployed to **Cloudflare Pages**.
+
+## Quick start
+
+```bash
+npm install
+cp .env.example .env
+# Fill Sanity project ID and tokens (see docs/CONFIGURATION.md)
+
+npm run dev          # Site at http://localhost:4321
+npm run studio       # Sanity Studio (separate terminal)
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Documentation
 
-## 🚀 Project Structure
+| Guide | Contents |
+|-------|----------|
+| **[docs/DEPLOY.md](docs/DEPLOY.md)** | Deploy to Cloudflare Pages (Git, env vars, domain, checklist) |
+| **[docs/CONFIGURATION.md](docs/CONFIGURATION.md)** | All env vars, contact form, Resend, Turnstile, Cloudflare, local dev (two terminals), troubleshooting |
+| [.env.example](.env.example) | Build-time / Astro environment template |
+| [.dev.vars.example](.dev.vars.example) | Local Wrangler template for `/api/contact` |
 
-Inside of your Astro project, you'll see the following folders and files:
+**Contact form locally:** needs `npm run pages:dev` (API on :8788) **and** `npm run dev` (UI on :4321). Details in [CONFIGURATION.md → Local development](docs/CONFIGURATION.md#local-development-contact-form).
+
+## Commands
+
+| Command | Action |
+|---------|--------|
+| `npm run dev` | Astro dev server at `http://localhost:4321` |
+| `npm run pages:dev` | Build + Wrangler Pages dev at `http://localhost:8788` (contact API) |
+| `npm run build` | Production build → `dist/` |
+| `npm run preview` | Preview static build |
+| `npm run studio` | Sanity Studio |
+| `npm run seed:content` | Import site copy from `src/i18n/locales/*.json` into Sanity |
+| `npm run seed:posts` | Seed sample blog posts (EN) |
+
+## Project structure
 
 ```text
 /
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+├── src/                 # Astro pages, components, i18n
+├── sanity/              # Sanity Studio schemas
+├── functions/           # Cloudflare Pages Functions (/api/contact, preview)
+├── docs/                # Configuration & ops guides
+├── scripts/             # Seed and maintenance scripts
+├── dist/                # Build output (deploy this + functions/)
+└── wrangler.toml        # Cloudflare Pages settings
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Deploy
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Production hosting is **Cloudflare Pages** (build `npm run build`, output `dist`, Functions in `functions/`).
 
-Any static assets, like images, can be placed in the `public/` directory.
+See **[docs/DEPLOY.md](docs/DEPLOY.md)** for the full step-by-step guide (Git connect, environment variables, custom domain, post-deploy checks).
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Environment variable reference: [docs/CONFIGURATION.md](docs/CONFIGURATION.md#runtime-environment-cloudflare-pages).

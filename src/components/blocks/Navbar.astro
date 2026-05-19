@@ -1,0 +1,168 @@
+---
+/**
+ * Navbar — sticky header with desktop nav + accessible mobile menu.
+ * Minimal JS: toggle only; no framework hydration.
+ */
+import Button from '../ui/Button.astro';
+import type { ActionLink, NavLink } from '../../types/blocks';
+import { cn } from '../../lib/utils';
+
+interface Props {
+  logoSrc?: string;
+  logoAlt?: string;
+  brandName?: string;
+  homeHref?: string;
+  links: NavLink[];
+  cta?: ActionLink;
+  /** Unique prefix for menu IDs when multiple navbars exist */
+  instanceId?: string;
+  sticky?: boolean;
+  class?: string;
+}
+
+const {
+  logoSrc = '',
+  logoAlt = 'Home',
+  brandName,
+  homeHref = '/',
+  links,
+  cta,
+  instanceId = 'site',
+  sticky = true,
+  class: className = '',
+} = Astro.props;
+
+const menuBtnId = `${instanceId}-menu-btn`;
+const menuId = `${instanceId}-mobile-menu`;
+const headerClass = cn(
+  'inset-x-0 top-0 z-50 border-b border-border bg-surface/80 backdrop-blur-xl backdrop-saturate-150',
+  sticky && 'fixed',
+  className,
+);
+---
+
+<header class={headerClass}>
+  <div class="mx-auto flex max-w-[90rem] items-center justify-between gap-4 px-5 py-3.5 sm:px-8 lg:px-10">
+    <a
+      href={homeHref}
+      class="flex shrink-0 items-center gap-3 transition-fast hover:opacity-90 focus-ring rounded-lg"
+    >
+      <img src={logoSrc} alt={logoAlt} width={40} height={40} class="h-10 w-auto" loading="eager" />
+      {brandName && (
+        <span class="hidden font-bold tracking-widest text-text-1 sm:block">{brandName}</span>
+      )}
+    </a>
+
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Main">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class="hover-link rounded-lg px-4 py-2 type-body-sm font-medium text-text-2 focus-ring"
+          aria-current={link.current ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      {cta && (
+        <div class="hidden shrink-0 lg:block">
+          <Button href={cta.href} size="sm" variant={cta.variant ?? 'primary'}>
+            {cta.label}
+          </Button>
+        </div>
+      )}
+      <button
+        type="button"
+        id={menuBtnId}
+        class="focus-ring flex h-9 w-9 items-center justify-center rounded-full border border-border-2 text-text-2 transition-fast hover:border-border-accent hover:text-text-1 lg:hidden"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls={menuId}
+      >
+        <svg
+          data-icon="open"
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg
+          data-icon="close"
+          xmlns="http://www.w3.org/2000/svg"
+          class="hidden h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav
+  id={menuId}
+  class="fixed inset-0 z-40 hidden flex-col bg-surface/98 backdrop-blur-xl lg:hidden"
+  aria-label="Mobile"
+  hidden
+>
+  <div class="flex flex-1 flex-col justify-start gap-0.5 overflow-y-auto px-5 pt-20 pb-6 sm:px-8">
+    {links.map((link) => (
+      <a
+        href={link.href}
+        class="hover-link rounded-xl px-4 py-3 type-body font-medium text-text-1 focus-ring"
+        aria-current={link.current ? 'page' : undefined}
+        data-mobile-nav-link
+      >
+        {link.label}
+      </a>
+    ))}
+  </div>
+  {cta && (
+    <div class="shrink-0 border-t border-border px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-8">
+      <Button href={cta.href} size="md" class="mx-auto w-full max-w-sm justify-center" variant={cta.variant ?? 'primary'}>
+        {cta.label}
+      </Button>
+    </div>
+  )}
+</nav>
+
+<script define:vars={{ menuBtnId, menuId }}>
+  const btn = document.getElementById(menuBtnId);
+  const menu = document.getElementById(menuId);
+  if (!btn || !menu) throw new Error('Navbar: menu elements not found');
+
+  const iconOpen = btn.querySelector('[data-icon="open"]');
+  const iconClose = btn.querySelector('[data-icon="close"]');
+
+  function setOpen(open) {
+    menu.classList.toggle('hidden', !open);
+    menu.classList.toggle('flex', open);
+    menu.hidden = !open;
+    document.documentElement.classList.toggle('overflow-hidden', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+  }
+
+  btn.addEventListener('click', () => {
+    setOpen(menu.hidden);
+  });
+
+  menu.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) setOpen(false);
+  });
+</script>

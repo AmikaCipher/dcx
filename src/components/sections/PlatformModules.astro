@@ -1,0 +1,34 @@
+---
+import FeatureGrid from '../blocks/FeatureGrid.astro';
+import type { Dictionary } from '../../lib/i18n';
+import type { FeatureItem } from '../../types/blocks';
+
+interface Props {
+  dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+
+const moduleIcons = [
+  'cdp',
+  'intelligence',
+  'crm',
+  'automation',
+  'api',
+  'analytics',
+] as const;
+
+const features: FeatureItem[] = dict.platform.modules.map((mod, i) => ({
+  title: mod.title,
+  description: mod.desc,
+  icon: moduleIcons[i] ?? 'analytics',
+}));
+---
+
+<FeatureGrid
+  id="platform"
+  eyebrow={dict.platform.eyebrow}
+  title={dict.platform.title}
+  features={features}
+  columns={3}
+/>

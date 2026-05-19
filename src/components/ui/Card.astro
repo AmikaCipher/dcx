@@ -1,0 +1,37 @@
+---
+import { cn } from '../../lib/utils';
+import { cardVariants, cardPadding, cardInteractive, type CardVariant } from '../../lib/design-system';
+
+interface Props {
+  class?: string;
+  variant?: CardVariant;
+  padding?: keyof typeof cardPadding;
+  interactive?: boolean;
+  as?: 'div' | 'article';
+}
+
+const {
+  class: className = '',
+  variant = 'default',
+  padding = 'md',
+  interactive = true,
+  as: Tag = 'div',
+} = Astro.props;
+
+const classes = cn(
+  cardVariants[variant],
+  cardPadding[padding],
+  interactive && cardInteractive,
+  className,
+);
+---
+
+{Tag === 'article' ? (
+  <article class={classes}>
+    <slot />
+  </article>
+) : (
+  <div class={classes}>
+    <slot />
+  </div>
+)}

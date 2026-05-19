@@ -1,0 +1,8 @@
+# Cloudflare Pages — see docs/CONFIGURATION.md for full variable list
+name = "dcx-system"
+compatibility_date = "2024-04-03"
+pages_build_output_dir = "dist"
+
+# Dashboard → Workers & Pages → Settings → Environment variables:
+#   docs/CONFIGURATION.md#runtime-environment-cloudflare-pages
+# Local contact API: cp .dev.vars.example .dev.vars && npm run pages:dev

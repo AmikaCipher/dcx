@@ -1,0 +1,16 @@
+---
+import InsightsLayout from '../../layouts/InsightsLayout.astro';
+import InsightsListing from '../../components/insights/InsightsListing.astro';
+import { getLangFromUrl } from '../../i18n/ui';
+import { loadSiteContent } from '../../lib/content';
+import { loadInsightsListing, resolveInsightsListingLabels } from '../../lib/insightsListing';
+
+const lang = getLangFromUrl(Astro.url);
+const listing = await loadInsightsListing({ page: 1 });
+const dict = await loadSiteContent(lang);
+const labels = resolveInsightsListingLabels(dict, lang);
+---
+
+<InsightsLayout activeTab="all">
+  <InsightsListing {...listing} labels={labels} />
+</InsightsLayout>

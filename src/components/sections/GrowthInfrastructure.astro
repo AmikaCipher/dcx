@@ -1,0 +1,97 @@
+---
+import Section from '../ui/Section.astro';
+import Card from '../ui/Card.astro';
+import Reveal from '../ui/Reveal.astro';
+import GrowthVisual from '../illustrations/GrowthVisual.astro';
+import FlowPipeline from '../ui/FlowPipeline.astro';
+import type { Dictionary } from '../../lib/i18n';
+
+interface Props {
+  dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+
+const stepStyles = [
+  'border-violet/20 hover:border-violet/40',
+  'border-violet-lt/20 hover:border-violet-lt/35',
+  'border-teal/25 hover:border-teal/45',
+  'border-rose/20 hover:border-rose/35',
+] as const;
+
+const badgeStyles = [
+  'bg-violet/25 text-violet-lt ring-violet/30',
+  'bg-violet-lt/20 text-violet-lt ring-violet-lt/25',
+  'bg-teal/20 text-teal ring-teal/30',
+  'bg-rose/15 text-rose ring-rose/25',
+] as const;
+
+const flowSteps = dict.infrastructure.flow.split(/\s*→\s*/).filter(Boolean);
+---
+
+<Section
+  eyebrow={dict.infrastructure.eyebrow}
+  title={dict.infrastructure.title}
+  subtitle={dict.infrastructure.subtitle}
+  variant="grid"
+>
+  <div class="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-10">
+    <!-- Steps -->
+    <Reveal>
+      <ol class="relative flex h-full flex-col justify-center gap-3">
+        <span
+          class="timeline-line hidden sm:block"
+          aria-hidden="true"
+          style="top: 1.75rem; bottom: 1.75rem"
+        ></span>
+        {dict.infrastructure.steps.map((step, i) => (
+          <li
+            class:list={[
+              'relative flex items-center gap-4 rounded-xl border bg-card/90 px-4 py-3.5 transition-luxury hover:bg-card-hover sm:ml-4',
+              stepStyles[i],
+            ]}
+          >
+            <span
+              class:list={[
+                'flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold ring-1',
+                badgeStyles[i],
+              ]}
+            >
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <span class="type-body font-medium text-text-1">{step}</span>
+          </li>
+        ))}
+      </ol>
+    </Reveal>
+
+    <!-- Unified right panel -->
+    <Reveal delay={1} class="h-full">
+      <Card
+        padding="lg"
+        class="card-shine flex h-full flex-col border-teal/15 bg-linear-to-br from-card via-card to-teal/5"
+      >
+        <GrowthVisual flowLabel={dict.infrastructure.flow} class="shrink-0" />
+
+        <ul class="mt-6 grid flex-1 gap-2.5 sm:grid-cols-1" role="list">
+          {dict.infrastructure.bullets.map((bullet, i) => (
+            <li class="flex gap-3 rounded-lg border border-white/5 bg-ink-2/40 px-3 py-2.5 type-body-sm text-text-2">
+              <span
+                class="mt-1.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-teal/20 text-[10px] font-bold text-teal"
+                aria-hidden="true"
+              >
+                {i + 1}
+              </span>
+              <span class="font-thai leading-relaxed">{bullet}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-6 border-t border-border pt-5">
+          <p class="type-eyebrow mb-3 text-teal">Outcome</p>
+          <FlowPipeline steps={flowSteps} />
+        </div>
+      </Card>
+    </Reveal>
+  </div>
+</Section>

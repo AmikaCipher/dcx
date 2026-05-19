@@ -1,0 +1,102 @@
+---
+import { getPaginationRange } from '../../lib/paginationRange';
+import { listingPageHref } from '../../lib/insightsListing';
+import { cn } from '../../lib/utils';
+
+interface Props {
+  currentPage: number;
+  totalPages: number;
+  basePath: string;
+  labels: {
+    pagination: string;
+    previous: string;
+    next: string;
+    pageOf: string;
+  };
+  class?: string;
+}
+
+const { currentPage, totalPages, basePath, labels, class: className = '' } = Astro.props;
+
+const prevHref = currentPage > 1 ? listingPageHref(basePath, currentPage - 1) : undefined;
+const nextHref = currentPage < totalPages ? listingPageHref(basePath, currentPage + 1) : undefined;
+const range = getPaginationRange(currentPage, totalPages);
+
+const linkClass =
+  'inline-flex h-10 min-w-10 items-center justify-center rounded-full border px-3 type-body-sm font-medium transition-luxury focus-ring';
+
+const ellipsisClass =
+  'inline-flex h-10 min-w-10 items-center justify-center px-1 type-body-sm text-text-3 select-none';
+---
+
+{totalPages > 1 && (
+  <nav
+    class={cn('flex flex-col items-center gap-4 sm:flex-row sm:justify-between', className)}
+    aria-label={labels.pagination}
+  >
+    <p class="type-body-sm text-text-3">
+      {labels.pageOf.replace('{page}', String(currentPage)).replace('{total}', String(totalPages))}
+    </p>
+    <ul class="flex flex-wrap items-center justify-center gap-1 sm:gap-2">
+      <li>
+        {prevHref ? (
+          <a
+            href={prevHref}
+            class={cn(linkClass, 'border-border-2 text-text-2 hover:border-border-accent hover:text-text-1')}
+            rel={currentPage === 2 ? undefined : 'prev'}
+          >
+            {labels.previous}
+          </a>
+        ) : (
+          <span
+            class={cn(linkClass, 'cursor-not-allowed border-border opacity-40 text-text-3')}
+            aria-disabled="true"
+          >
+            {labels.previous}
+          </span>
+        )}
+      </li>
+      {range.map((item) =>
+        item.type === 'ellipsis' ? (
+          <li class="hidden sm:list-item" aria-hidden="true">
+            <span class={ellipsisClass}>…</span>
+          </li>
+        ) : (
+          <li class="hidden sm:list-item">
+            <a
+              href={listingPageHref(basePath, item.page)}
+              class={cn(
+                linkClass,
+                item.page === currentPage
+                  ? 'border-violet/40 bg-violet-muted text-violet-lt shadow-glow'
+                  : 'border-border-2 text-text-2 hover:border-border-accent hover:text-text-1',
+              )}
+              aria-current={item.page === currentPage ? 'page' : undefined}
+              aria-label={`Page ${item.page}`}
+            >
+              {item.page}
+            </a>
+          </li>
+        ),
+      )}
+      <li>
+        {nextHref ? (
+          <a
+            href={nextHref}
+            class={cn(linkClass, 'border-border-2 text-text-2 hover:border-border-accent hover:text-text-1')}
+            rel="next"
+          >
+            {labels.next}
+          </a>
+        ) : (
+          <span
+            class={cn(linkClass, 'cursor-not-allowed border-border opacity-40 text-text-3')}
+            aria-disabled="true"
+          >
+            {labels.next}
+          </span>
+        )}
+      </li>
+    </ul>
+  </nav>
+)}

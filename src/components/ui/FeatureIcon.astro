@@ -1,0 +1,79 @@
+---
+import type { FeatureIconName } from '../../lib/feature-icons';
+
+interface Props {
+  name: FeatureIconName;
+  class?: string;
+}
+
+const { name, class: className = '' } = Astro.props;
+
+const base = `h-5 w-5 ${className}`;
+---
+
+{name === 'b2b' && (
+  <svg class={base} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+)}
+{name === 'connect' && (
+  <svg class={base} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <circle cx="6" cy="12" r="3" /><circle cx="18" cy="6" r="3" /><circle cx="18" cy="18" r="3" />
+    <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+)}
+{name === 'design' && (
+  <svg class={base} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" stroke-linejoin="round" />
+    <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" stroke-linecap="round" />
+  </svg>
+)}
+{name === 'ai' && (
+  <svg class={base} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke-linecap="round" />
+    <circle cx="12" cy="12" r="4" />
+  </svg>
+)}
+{name === 'cdp' && (
+  <svg class={base} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <ellipse cx="12" cy="6" rx="8" ry="3" /><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" stroke-linecap="round" />
+  </svg>
+)}
+{name === 'intelligence' && (
+  <svg class={base} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <path d="M4 18V6l8-3 8 3v12l-8 3-8-3z" stroke-linejoin="round" />
+    <path d="M8 10l3 3 5-6" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+)}
+{name === 'crm' && (
+  <svg class={base} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <circle cx="9" cy="8" r="3" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke-linecap="round" />
+    <path d="M16 11h5M18.5 8.5v5" stroke-linecap="round" />
+  </svg>
+)}
+{name === 'automation' && (
+  <svg class={base} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3" stroke-linecap="round" />
+    <circle cx="12" cy="12" r="5" /><path d="M12 9v3l2 1" stroke-linecap="round" />
+  </svg>
+)}
+{name === 'api' && (
+  <svg class={base} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 6l-4 12" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+)}
+{name === 'analytics' && (
+  <svg class={base} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <path d="M4 19V5M10 19V9M16 19v-6M22 19H2" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+)}
+{(name === 'retail' || name === 'finance' || name === 'health' || name === 'hospitality' || name === 'enterprise' || name === 'saas') && (
+  <svg class={base} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+  {name === 'retail' && <path d="M6 6h15l-1.5 9H7.5L6 6zM6 6L5 3H2M9 21a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm9 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" stroke-linecap="round" stroke-linejoin="round" />}
+  {name === 'finance' && <path d="M12 3v18M7 8h10M7 12h6M7 16h8" stroke-linecap="round" />}
+  {name === 'health' && <path d="M12 6v12M6 12h12M4 4h16v16H4z" stroke-linecap="round" stroke-linejoin="round" />}
+  {name === 'hospitality' && <path d="M4 10h16v10H4zM8 10V6h8v4M12 14v2" stroke-linecap="round" stroke-linejoin="round" />}
+  {name === 'enterprise' && <path d="M3 21h18M6 21V9h5v12M13 21V5h5v16" stroke-linecap="round" stroke-linejoin="round" />}
+  {name === 'saas' && <path d="M5 17h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2zM8 21h8" stroke-linecap="round" stroke-linejoin="round" />}
+  </svg>
+)}

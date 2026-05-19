@@ -1,0 +1,365 @@
+---
+import PostGrid from './PostGrid.astro';
+import InsightsPagination from './InsightsPagination.astro';
+import { formatListingLabel, type InsightsListingLabels } from '../../lib/insightsListing';
+import type { PostListItem } from '../../lib/cms';
+import type { InsightsSearchItem } from '../../lib/insightsListing';
+
+interface Props {
+  posts: PostListItem[];
+  page: number;
+  totalPages: number;
+  total: number;
+  basePath: string;
+  from: number;
+  to: number;
+  searchIndex: InsightsSearchItem[];
+  labels: InsightsListingLabels;
+}
+
+const { posts, page, totalPages, total, basePath, from, to, searchIndex, labels } = Astro.props;
+
+const showingText = formatListingLabel(labels.showing, { from, to, total });
+const searchIndexJson = JSON.stringify(searchIndex);
+---
+
+<div class="insights-listing" data-insights-listing>
+  <div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div class="w-full max-w-md">
+      <label for="insights-search" class="mb-2 block type-body-sm font-medium text-text-2">
+        {labels.searchLabel}
+      </label>
+      <div class="relative">
+        <input
+          id="insights-search"
+          type="search"
+          name="q"
+          autocomplete="off"
+          placeholder={labels.searchPlaceholder}
+          class="focus-ring w-full rounded-card border border-border-2 bg-surface-raised px-4 py-3 pr-24 type-body text-text-1 placeholder:text-text-3"
+          data-insights-search
+        />
+        <button
+          type="button"
+          class="absolute right-2 top-1/2 hidden -translate-y-1/2 rounded-pill px-3 py-1 type-body-sm text-violet-lt hover:bg-violet-muted focus-ring"
+          data-insights-search-clear
+        >
+          {labels.clearSearch}
+        </button>
+      </div>
+    </div>
+    <p class="type-body-sm text-text-3" data-insights-showing>{showingText}</p>
+  </div>
+
+  <p class="mb-6 hidden type-body-sm text-text-3" data-insights-search-status role="status" aria-live="polite"></p>
+
+  <div data-insights-server-view>
+    <PostGrid posts={posts} emptyMessage={labels.noResults} />
+    <InsightsPagination
+      class="mt-12"
+      currentPage={page}
+      totalPages={totalPages}
+      basePath={basePath}
+      labels={labels}
+    />
+  </div>
+
+  <div class="hidden" data-insights-client-view>
+    <ul
+      class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 list-none"
+      role="list"
+      data-insights-results
+    ></ul>
+    <p class="hidden py-16 text-center type-body text-text-3" data-insights-empty role="status">
+      {labels.noResults}
+    </p>
+    <nav
+      class="mt-12 hidden flex-col items-center gap-4 sm:flex-row sm:justify-between"
+      aria-label={labels.pagination}
+      data-insights-client-pagination
+    ></nav>
+  </div>
+</div>
+
+<script define:vars={{ searchIndexJson, labels, perPage: 9, basePath }}>
+  const PER_PAGE = perPage;
+
+  function formatDate(iso) {
+    try {
+      return new Intl.DateTimeFormat('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+      }).format(new Date(iso));
+    } catch {
+      return '';
+    }
+  }
+
+  function createCard(post) {
+    const li = document.createElement('li');
+    li.className = 'h-full';
+
+    const link = document.createElement('a');
+    link.href = post.href;
+    link.className = 'block h-full focus-ring rounded-card';
+    link.setAttribute('aria-label', `Read: ${post.title}`);
+
+    const article = document.createElement('article');
+    article.className =
+      'h-full rounded-card border border-border bg-surface-raised p-6 transition-luxury hover:border-border-accent';
+
+    if (post.image) {
+      const img = document.createElement('img');
+      img.src = post.image;
+      img.alt = '';
+      img.width = 640;
+      img.height = 360;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.className = 'mb-4 aspect-[16/9] w-full rounded-lg object-cover';
+      article.appendChild(img);
+    }
+
+    const meta = document.createElement('div');
+    meta.className = 'mb-3 flex items-center gap-3 type-body-sm text-text-3';
+
+    const time = document.createElement('time');
+    time.dateTime = post.date;
+    time.textContent = formatDate(post.date);
+    meta.appendChild(time);
+
+    if (post.category) {
+      const badge = document.createElement('span');
+      badge.className =
+        'rounded-pill bg-violet-muted px-2.5 py-0.5 type-caption normal-case tracking-normal text-violet-lt';
+      badge.textContent = post.category;
+      meta.appendChild(badge);
+    }
+
+    const h3 = document.createElement('h3');
+    h3.className = 'type-h4 mb-3 text-text-1';
+    h3.textContent = post.title;
+
+    const excerpt = document.createElement('p');
+    excerpt.className = 'font-thai type-body-sm text-text-2 line-clamp-4';
+    excerpt.textContent = post.excerpt;
+
+    const more = document.createElement('span');
+    more.className = 'mt-4 inline-block type-body-sm font-medium text-violet-lt';
+    more.setAttribute('aria-hidden', 'true');
+    more.textContent = `${labels.readMore} →`;
+
+    article.append(meta, h3, excerpt, more);
+    link.appendChild(article);
+    li.appendChild(link);
+    return li;
+  }
+
+  function initListing(root) {
+    const container = root.querySelector('[data-insights-listing]');
+    if (!container || container.dataset.bound === '1') return;
+    container.dataset.bound = '1';
+
+    const allPosts = JSON.parse(searchIndexJson);
+    const input = container.querySelector('[data-insights-search]');
+    const clearBtn = container.querySelector('[data-insights-search-clear]');
+    const serverView = container.querySelector('[data-insights-server-view]');
+    const clientView = container.querySelector('[data-insights-client-view]');
+    const results = container.querySelector('[data-insights-results]');
+    const empty = container.querySelector('[data-insights-empty]');
+    const status = container.querySelector('[data-insights-search-status]');
+    const showing = container.querySelector('[data-insights-showing]');
+    const clientPagination = container.querySelector('[data-insights-client-pagination]');
+
+    if (!(input instanceof HTMLInputElement) || !serverView || !clientView || !results) return;
+
+    let filtered = [];
+    let clientPage = 1;
+
+    function pageHref(page) {
+      if (page <= 1) return basePath;
+      return `${basePath}/page/${page}`;
+    }
+
+    function updateShowing(from, to, total) {
+      if (showing) {
+        showing.textContent = labels.showing
+          .replace('{from}', String(from))
+          .replace('{to}', String(to))
+          .replace('{total}', String(total));
+      }
+    }
+
+    function renderClientPagination(totalPages) {
+      if (!(clientPagination instanceof HTMLElement)) return;
+      clientPagination.innerHTML = '';
+      if (totalPages <= 1) {
+        clientPagination.classList.add('hidden');
+        return;
+      }
+      clientPagination.classList.remove('hidden');
+      clientPagination.className =
+        'mt-12 flex flex-col items-center gap-4 sm:flex-row sm:justify-between';
+
+      const info = document.createElement('p');
+      info.className = 'type-body-sm text-text-3';
+      info.textContent = labels.pageOf
+        .replace('{page}', String(clientPage))
+        .replace('{total}', String(totalPages));
+
+      const controls = document.createElement('div');
+      controls.className = 'flex flex-wrap items-center justify-center gap-1 sm:gap-2';
+
+      const btnBase =
+        'inline-flex h-10 min-w-10 items-center justify-center rounded-full border px-3 type-body-sm font-medium transition-luxury focus-ring';
+      const ellipsisClass =
+        'inline-flex h-10 min-w-10 items-center justify-center px-1 type-body-sm text-text-3 select-none';
+
+      const mkNavBtn = (label, disabled, onClick) => {
+        if (disabled) {
+          const span = document.createElement('span');
+          span.className = `${btnBase} cursor-not-allowed border-border opacity-40 text-text-3`;
+          span.textContent = label;
+          span.setAttribute('aria-disabled', 'true');
+          return span;
+        }
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `${btnBase} border-border-2 text-text-2 hover:border-border-accent hover:text-text-1`;
+        btn.textContent = label;
+        btn.addEventListener('click', onClick);
+        return btn;
+      };
+
+      /** Keep in sync with src/lib/paginationRange.ts */
+      function getPaginationRange(currentPage, totalPages, siblingCount = 1) {
+        const current = Math.min(Math.max(1, currentPage), Math.max(1, totalPages));
+        const total = Math.max(1, totalPages);
+        if (total <= 1) return [{ type: 'page', page: 1 }];
+        const maxWithoutEllipsis = siblingCount * 2 + 5;
+        if (total <= maxWithoutEllipsis) {
+          return Array.from({ length: total }, (_, i) => ({ type: 'page', page: i + 1 }));
+        }
+        const items = [{ type: 'page', page: 1 }];
+        const windowStart = Math.max(2, current - siblingCount);
+        const windowEnd = Math.min(total - 1, current + siblingCount);
+        if (windowStart > 2) items.push({ type: 'ellipsis' });
+        else for (let p = 2; p < windowStart; p += 1) items.push({ type: 'page', page: p });
+        for (let p = windowStart; p <= windowEnd; p += 1) items.push({ type: 'page', page: p });
+        if (windowEnd < total - 1) items.push({ type: 'ellipsis' });
+        else for (let p = windowEnd + 1; p < total; p += 1) items.push({ type: 'page', page: p });
+        if (total > 1) items.push({ type: 'page', page: total });
+        return items;
+      }
+
+      controls.append(
+        mkNavBtn(labels.previous, clientPage <= 1, () => {
+          clientPage -= 1;
+          renderResults();
+        }),
+      );
+
+      for (const item of getPaginationRange(clientPage, totalPages)) {
+        if (item.type === 'ellipsis') {
+          const span = document.createElement('span');
+          span.className = ellipsisClass;
+          span.textContent = '…';
+          span.setAttribute('aria-hidden', 'true');
+          controls.append(span);
+          continue;
+        }
+        const isCurrent = item.page === clientPage;
+        const pageBtn = document.createElement('button');
+        pageBtn.type = 'button';
+        pageBtn.textContent = String(item.page);
+        pageBtn.className = isCurrent
+          ? `${btnBase} border-violet/40 bg-violet-muted text-violet-lt shadow-glow`
+          : `${btnBase} border-border-2 text-text-2 hover:border-border-accent hover:text-text-1`;
+        if (isCurrent) pageBtn.setAttribute('aria-current', 'page');
+        pageBtn.setAttribute('aria-label', `Page ${item.page}`);
+        pageBtn.addEventListener('click', () => {
+          clientPage = item.page;
+          renderResults();
+        });
+        controls.append(pageBtn);
+      }
+
+      controls.append(
+        mkNavBtn(labels.next, clientPage >= totalPages, () => {
+          clientPage += 1;
+          renderResults();
+        }),
+      );
+
+      clientPagination.append(info, controls);
+    }
+
+    function renderResults() {
+      const query = input.value.trim().toLowerCase();
+      const isSearch = query.length > 0;
+
+      if (clearBtn instanceof HTMLButtonElement) {
+        clearBtn.classList.toggle('hidden', !isSearch);
+      }
+
+      if (!isSearch) {
+        serverView.classList.remove('hidden');
+        clientView.classList.add('hidden');
+        if (status) status.classList.add('hidden');
+        const total = allPosts.length;
+        const offset = 0;
+        updateShowing(total ? 1 : 0, Math.min(PER_PAGE, total), total);
+        return;
+      }
+
+      serverView.classList.add('hidden');
+      clientView.classList.remove('hidden');
+
+      filtered = allPosts.filter((post) => {
+        const haystack = `${post.title} ${post.excerpt} ${post.category}`.toLowerCase();
+        return haystack.includes(query);
+      });
+
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+      clientPage = Math.min(clientPage, totalPages);
+      const offset = (clientPage - 1) * PER_PAGE;
+      const slice = filtered.slice(offset, offset + PER_PAGE);
+
+      results.innerHTML = '';
+      slice.forEach((post) => results.appendChild(createCard(post)));
+
+      if (empty instanceof HTMLElement) {
+        empty.classList.toggle('hidden', total > 0);
+      }
+      results.classList.toggle('hidden', total === 0);
+
+      updateShowing(total ? offset + 1 : 0, Math.min(offset + PER_PAGE, total), total);
+
+      if (status) {
+        status.textContent = `${total} result${total === 1 ? '' : 's'}`;
+        status.classList.remove('hidden');
+      }
+
+      renderClientPagination(totalPages);
+    }
+
+    input.addEventListener('input', () => {
+      clientPage = 1;
+      renderResults();
+    });
+
+    if (clearBtn instanceof HTMLButtonElement) {
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        clientPage = 1;
+        renderResults();
+        input.focus();
+      });
+    }
+  }
+
+  initListing(document);
+  document.addEventListener('astro:page-load', () => initListing(document));
+</script>

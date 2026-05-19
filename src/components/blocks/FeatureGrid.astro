@@ -1,0 +1,81 @@
+---
+/**
+ * FeatureGrid — responsive card grid for features or services.
+ */
+import Section from '../ui/Section.astro';
+import Card from '../ui/Card.astro';
+import Reveal from '../ui/Reveal.astro';
+import FeatureIcon from '../ui/FeatureIcon.astro';
+import type { FeatureItem } from '../../types/blocks';
+import { isFeatureIconName } from '../../lib/feature-icons';
+import { cn } from '../../lib/utils';
+import type { ContainerSize, SectionSpacing } from '../../lib/design-system';
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  features: FeatureItem[];
+  columns?: 2 | 3 | 4;
+  spacing?: SectionSpacing;
+  containerSize?: ContainerSize;
+  variant?: 'default' | 'alt' | 'grid';
+  class?: string;
+}
+
+const {
+  id,
+  eyebrow,
+  title,
+  subtitle,
+  features,
+  columns = 4,
+  spacing = 'md',
+  containerSize = 'default',
+  variant = 'default',
+  class: className = '',
+} = Astro.props;
+
+const columnClass = {
+  2: 'sm:grid-cols-2',
+  3: 'sm:grid-cols-2 lg:grid-cols-3',
+  4: 'sm:grid-cols-2 lg:grid-cols-4',
+}[columns];
+---
+
+<Section
+  id={id}
+  eyebrow={eyebrow}
+  title={title}
+  subtitle={subtitle}
+  spacing={spacing}
+  containerSize={containerSize}
+  variant={variant}
+  class={className}
+>
+  <ul class={cn('grid gap-6 list-none', columnClass)} role="list">
+    {features.map((feature, i) => (
+      <li>
+        <Reveal delay={(i % 6) as 0 | 1 | 2 | 3 | 4 | 5}>
+          <Card variant="default" padding="md" as="article" class="card-shine h-full">
+            {feature.icon && (
+              <span class="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-violet/20 bg-violet-muted text-violet-lt" aria-hidden="true">
+                {isFeatureIconName(feature.icon) ? (
+                  <FeatureIcon name={feature.icon} />
+                ) : (
+                  <span class="type-h4">{feature.icon}</span>
+                )}
+              </span>
+            )}
+            <h3 class:list={['type-h4 text-violet-lt', feature.description && 'mb-2']}>{feature.title}</h3>
+            {feature.description && (
+              <p class="font-thai type-body-sm text-text-2">{feature.description}</p>
+            )}
+          </Card>
+        </Reveal>
+      </li>
+    ))}
+  </ul>
+  <slot />
+</Section>

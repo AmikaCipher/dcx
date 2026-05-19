@@ -1,0 +1,71 @@
+---
+/**
+ * Footer — multi-column site footer.
+ */
+import type { FooterColumn } from '../../types/blocks';
+import { cn } from '../../lib/utils';
+
+interface Props {
+  logoSrc?: string;
+  logoAlt?: string;
+  brandName?: string;
+  homeHref?: string;
+  description?: string;
+  columns?: FooterColumn[];
+  copyright: string;
+  class?: string;
+}
+
+const {
+  logoSrc = '/logo.png',
+  logoAlt = 'Home',
+  brandName,
+  homeHref = '/',
+  description,
+  columns = [],
+  copyright,
+  class: className = '',
+} = Astro.props;
+---
+
+<footer class={cn('hairline-b bg-ink-2 py-16 md:py-20', className)}>
+  <div class="mx-auto grid max-w-[90rem] gap-12 px-5 sm:px-8 lg:grid-cols-3 lg:px-10">
+    <div>
+      <a
+        href={homeHref}
+        class="mb-4 flex items-center gap-3 transition-fast hover:opacity-90 focus-ring rounded-lg w-fit"
+      >
+        <img src={logoSrc} alt={logoAlt} width={36} height={36} class="h-9 w-auto" loading="lazy" decoding="async" />
+        {brandName && (
+          <span class="font-bold tracking-widest text-text-1">{brandName}</span>
+        )}
+      </a>
+      {description && (
+        <p class="font-thai type-body-sm max-w-xs text-text-3">{description}</p>
+      )}
+    </div>
+
+    {columns.map((column) => (
+      <div>
+        <h3 class="type-caption mb-4 text-text-3">{column.title}</h3>
+        <ul class="space-y-2 type-body-sm text-text-2">
+          {column.links.map((link) => (
+            <li>
+              <a href={link.href} class="hover-link focus-ring rounded">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+
+    <slot name="extra" />
+  </div>
+
+  <div class="mx-auto mt-12 max-w-[90rem] border-t border-border px-5 pt-8 text-center type-body-sm text-text-3 sm:px-8 lg:px-10">
+    <slot name="bottom">
+      {copyright && <p>{copyright}</p>}
+    </slot>
+  </div>
+</footer>

@@ -1,0 +1,254 @@
+/**
+ * Motion & interaction — fast, subtle, Apple-inspired
+ */
+
+@utility transition-luxury {
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+  transition-duration: var(--duration-base);
+  transition-timing-function: var(--ease-out);
+}
+
+@utility transition-fast {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-out);
+}
+
+@utility hover-lift {
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+  transition-duration: var(--duration-base);
+  transition-timing-function: var(--ease-out);
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+    }
+  }
+}
+
+@utility hover-scale {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: var(--duration-base);
+  transition-timing-function: var(--ease-out);
+
+  @media (hover: hover) {
+    &:hover {
+      transform: scale(1.02);
+    }
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+}
+
+@utility hover-border-glow {
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+  transition-duration: var(--duration-base);
+  transition-timing-function: var(--ease-out);
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--color-border-accent);
+    }
+  }
+}
+
+@utility hover-link {
+  transition-property: color;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-out);
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-text-1);
+    }
+  }
+}
+
+@utility focus-ring {
+  outline: none;
+
+  &:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--color-violet-lt) 50%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-fade-up {
+  animation: fade-up var(--duration-slow) var(--ease-out) both;
+}
+
+@utility animate-delay-1 {
+  animation-delay: 80ms;
+}
+
+@utility animate-delay-2 {
+  animation-delay: 160ms;
+}
+
+@utility animate-delay-3 {
+  animation-delay: 240ms;
+}
+
+/* Scroll reveal — paired with ScrollReveal.astro */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-0 { transition-delay: 0ms; }
+.reveal-delay-1 { transition-delay: 80ms; }
+.reveal-delay-2 { transition-delay: 160ms; }
+.reveal-delay-3 { transition-delay: 240ms; }
+.reveal-delay-4 { transition-delay: 320ms; }
+.reveal-delay-5 { transition-delay: 400ms; }
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@utility animate-float-gentle {
+  animation: float-gentle 5s var(--ease-in-out) infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+@utility gradient-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-violet) 0%,
+    var(--color-violet-lt) 25%,
+    var(--color-rose) 50%,
+    var(--color-violet-lt) 75%,
+    var(--color-violet) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* FAQ accordion — height animated via faqAccordion.ts; fade on inner */
+.faq-item {
+  transition:
+    border-color 0.45s var(--ease-out),
+    box-shadow 0.45s var(--ease-out);
+}
+
+.faq-item[open] {
+  border-color: var(--color-border-accent);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.faq-panel {
+  overflow: hidden;
+  will-change: height;
+}
+
+.faq-panel-inner {
+  transition:
+    opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0.72;
+  transform: translateY(-4px);
+}
+
+.faq-item[open] .faq-panel-inner {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.04s;
+}
+
+.faq-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.faq-icon-line {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 1px;
+  background-color: currentColor;
+  transform: translate(-50%, -50%);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-icon-line--h {
+  width: 0.75rem;
+  height: 2px;
+}
+
+.faq-icon-line--v {
+  width: 2px;
+  height: 0.75rem;
+}
+
+.faq-item[open] .faq-icon-line--v {
+  opacity: 0;
+  transform: translate(-50%, -50%) scaleY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .faq-panel-inner {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-visual-float,
+  .problem-visual-node {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

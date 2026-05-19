@@ -1,0 +1,16 @@
+---
+import Navbar from '../blocks/Navbar.astro';
+import { mapNavbarPropsWithPath } from '../../lib/block-mappers';
+import type { Lang } from '../../i18n/ui';
+import type { Dictionary } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  dict: Dictionary;
+}
+
+const { lang, dict } = Astro.props;
+const nav = mapNavbarPropsWithPath(dict, lang, Astro.url.pathname);
+---
+
+<Navbar {...nav} instanceId="main" />

@@ -1,0 +1,3 @@
+# Legacy Thai URLs → English site
+/th / 301
+/th/* /:splat 301

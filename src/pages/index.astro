@@ -1,17 +1,33 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import WhatWeDo from '../components/sections/WhatWeDo.astro';
+import Problem from '../components/sections/Problem.astro';
+import GrowthInfrastructure from '../components/sections/GrowthInfrastructure.astro';
+import PlatformModules from '../components/sections/PlatformModules.astro';
+import WhoWeServe from '../components/sections/WhoWeServe.astro';
+import InsightsPreview from '../components/sections/InsightsPreview.astro';
+import FAQ from '../components/sections/FAQ.astro';
+import Contact from '../components/sections/Contact.astro';
+import ScrollReveal from '../components/ui/ScrollReveal.astro';
+import { getLangFromUrl } from '../i18n/ui';
+import { loadSiteContent } from '../lib/content';
+import { getInsights } from '../lib/cms';
 
+const lang = getLangFromUrl(Astro.url);
+const dict = await loadSiteContent(lang);
+const posts = await getInsights({ locale: lang, limit: 6 });
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title={dict.meta.homeTitle} description={dict.meta.homeDescription} dict={dict}>
+  <Hero dict={dict} lang={lang} />
+  <WhatWeDo dict={dict} />
+  <Problem dict={dict} />
+  <GrowthInfrastructure dict={dict} />
+  <PlatformModules dict={dict} />
+  <WhoWeServe dict={dict} />
+  <InsightsPreview dict={dict} lang={lang} posts={posts} />
+  <FAQ dict={dict} />
+  <Contact dict={dict} lang={lang} />
+  <ScrollReveal />
+</BaseLayout>

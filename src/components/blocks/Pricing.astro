@@ -1,0 +1,73 @@
+---
+/**
+ * Pricing — tier comparison grid.
+ */
+import Section from '../ui/Section.astro';
+import Button from '../ui/Button.astro';
+import type { PricingTier } from '../../types/blocks';
+import { cn } from '../../lib/utils';
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  tiers: PricingTier[];
+  class?: string;
+}
+
+const { id, eyebrow, title, subtitle, tiers, class: className = '' } = Astro.props;
+---
+
+<Section id={id} eyebrow={eyebrow} title={title} subtitle={subtitle} class={className}>
+  <ul class="grid gap-6 lg:grid-cols-3 list-none" role="list">
+    {tiers.map((tier) => (
+      <li class="h-full">
+        <article
+          class={cn(
+            'relative flex h-full flex-col rounded-card border p-6 md:p-8 transition-luxury',
+            tier.highlighted
+              ? 'border-violet/40 bg-violet-muted shadow-glow'
+              : 'border-border bg-card shadow-card hover-lift hover-border-glow',
+          )}
+          aria-label={`${tier.name} plan`}
+        >
+          {tier.badge && (
+            <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-pill bg-violet px-3 py-1 type-caption text-white">
+              {tier.badge}
+            </span>
+          )}
+          <header class="mb-6">
+            <h3 class="type-h3 mb-2 text-text-1">{tier.name}</h3>
+            {tier.description && (
+              <p class="type-body-sm text-text-2">{tier.description}</p>
+            )}
+            <p class="mt-4">
+              <span class="type-display-lg text-text-1">{tier.price}</span>
+              {tier.period && (
+                <span class="type-body-sm text-text-3"> / {tier.period}</span>
+              )}
+            </p>
+          </header>
+
+          <ul class="mb-8 flex-1 space-y-3" role="list">
+            {tier.features.map((feature) => (
+              <li class="flex gap-3 type-body-sm text-text-2">
+                <span class="mt-1 text-teal" aria-hidden="true">✓</span>
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+
+          <Button
+            href={tier.cta.href}
+            variant={tier.highlighted ? 'primary' : tier.cta.variant ?? 'secondary'}
+            class="w-full justify-center"
+          >
+            {tier.cta.label}
+          </Button>
+        </article>
+      </li>
+    ))}
+  </ul>
+</Section>

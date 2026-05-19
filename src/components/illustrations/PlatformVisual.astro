@@ -1,0 +1,15 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<svg class:list={['w-full max-w-xs opacity-90', className]} viewBox="0 0 200 240" fill="none" aria-hidden="true">
+  <rect x="8" y="8" width="184" height="224" rx="16" fill="rgba(109,67,245,0.08)" stroke="rgba(109,67,245,0.25)" />
+  <rect x="24" y="28" width="152" height="32" rx="8" fill="rgba(255,255,255,0.06)" />
+  <rect x="24" y="72" width="68" height="68" rx="10" fill="rgba(25,201,164,0.15)" stroke="rgba(25,201,164,0.3)" />
+  <rect x="108" y="72" width="68" height="68" rx="10" fill="rgba(155,123,255,0.15)" stroke="rgba(155,123,255,0.3)" />
+  <rect x="24" y="152" width="152" height="64" rx="10" fill="rgba(240,79,126,0.1)" stroke="rgba(240,79,126,0.25)" />
+  <path d="M40 168h120M40 188h80" stroke="rgba(255,255,255,0.15)" stroke-width="2" stroke-linecap="round" />
+</svg>

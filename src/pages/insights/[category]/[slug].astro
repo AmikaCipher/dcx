@@ -1,0 +1,61 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import ArticleDetail from '../../../components/insights/ArticleDetail.astro';
+import { getPostBySlug, getPostPaths, getPostMarkdownRender, getRelatedPosts } from '../../../lib/cms';
+import { loadSiteContent } from '../../../lib/content';
+import { isInsightCategory } from '../../../lib/paths';
+
+export async function getStaticPaths() {
+  const paths = await getPostPaths();
+  return paths.map((p) => ({
+      params: { category: p.category, slug: p.slug },
+    }));
+}
+
+const { category, slug } = Astro.params;
+
+if (!category || !slug || !isInsightCategory(category)) {
+  return Astro.redirect('/insights');
+}
+
+const lang = 'en' as const;
+const post = await getPostBySlug(slug, category, lang);
+
+if (!post) {
+  return Astro.redirect('/insights');
+}
+
+const dict = await loadSiteContent(lang);
+const related = await getRelatedPosts(post);
+const markdown = post.markdownBody ? await getPostMarkdownRender(slug) : null;
+---
+
+<ArticleLayout
+  dict={dict}
+  title={post.seo.title}
+  socialTitle={post.title}
+  description={post.seo.description}
+  image={post.seo.image}
+  imageAlt={post.imageAlt ?? post.title}
+  canonical={post.seo.canonical}
+  noindex={post.seo.noindex}
+  publishedAt={post.date.toISOString()}
+  modifiedAt={post.updatedAt?.toISOString()}
+  author={post.author}
+  section={post.categoryLabel}
+  readingMinutes={post.readingMinutes}
+>
+  <ArticleDetail post={post} related={related} dict={dict} lang={lang} shareUrl={post.seo.canonical}>
+    {markdown ? (
+      <div slot="body" class="prose-dcx max-w-none font-thai type-body text-text-2 [&_h2]:type-h2 [&_h2]:mb-4 [&_h2]:mt-10 [&_h2]:text-text-1 [&_h3]:type-h3 [&_h3]:mb-3 [&_h3]:mt-8 [&_p]:mb-4 [&_a]:text-violet-lt">
+        <markdown.Content />
+      </div>
+    ) : (
+      <div
+        slot="body"
+        class="prose-dcx max-w-none font-thai type-body text-text-2 [&_h2]:type-h2 [&_h2]:mb-4 [&_h2]:mt-10 [&_h2]:text-text-1 [&_h3]:type-h3 [&_h3]:mb-3 [&_h3]:mt-8 [&_p]:mb-4 [&_a]:text-violet-lt"
+        set:html={post.bodyHtml ?? ''}
+      />
+    )}
+  </ArticleDetail>
+</ArticleLayout>

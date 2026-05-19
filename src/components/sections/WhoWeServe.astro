@@ -1,0 +1,34 @@
+---
+import FeatureGrid from '../blocks/FeatureGrid.astro';
+import type { Dictionary } from '../../lib/i18n';
+import type { FeatureItem } from '../../types/blocks';
+
+interface Props {
+  dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+
+const industryIcons = [
+  'retail',
+  'finance',
+  'health',
+  'hospitality',
+  'enterprise',
+  'saas',
+] as const;
+
+const features: FeatureItem[] = dict.whoWeServe.industries.map((name, i) => ({
+  title: name,
+  description: '',
+  icon: industryIcons[i % industryIcons.length],
+}));
+---
+
+<FeatureGrid
+  title={dict.whoWeServe.title}
+  subtitle={dict.whoWeServe.subtitle}
+  features={features}
+  columns={3}
+  variant="alt"
+/>

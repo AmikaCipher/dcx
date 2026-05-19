@@ -1,17 +1,34 @@
 {
-  "name": "dcx",
+  "name": "dcx-system",
   "type": "module",
-  "version": "0.0.1",
+  "version": "1.0.0",
+  "description": "DCX System — AI-driven growth infrastructure website (Astro + Tailwind)",
   "engines": {
     "node": ">=22.12.0"
   },
   "scripts": {
     "dev": "astro dev",
+    "pages:dev": "npm run build && wrangler pages dev dist --port 8788",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "studio": "npm run dev --prefix sanity",
+    "studio:build": "npm run build --prefix sanity",
+    "studio:deploy": "npm run deploy --prefix sanity",
+    "seed:content": "node scripts/seed-site-content.mjs",
+    "seed:posts": "node scripts/seed-blog-posts.mjs",
+    "cms:cleanup": "node scripts/cleanup-orphan-fields.mjs"
   },
   "dependencies": {
-    "astro": "^6.3.3"
+    "@portabletext/to-html": "^5.0.2",
+    "@sanity/client": "^7.22.0",
+    "@sanity/image-url": "^2.1.1",
+    "@tailwindcss/vite": "^4.3.0",
+    "astro": "^6.3.3",
+    "groq": "^5.25.1",
+    "tailwindcss": "^4.3.0"
+  },
+  "devDependencies": {
+    "@astrojs/cloudflare": "^13.5.1"
   }
 }

@@ -1,0 +1,267 @@
+{
+  "_comment": "Seed source for Sanity (npm run seed:content) and local mode (PUBLIC_CMS_PROVIDER=local). When using Sanity on the site, empty CMS fields are NOT filled from this file.",
+  "headerCta": {
+    "label": "Book a Free Consultation",
+    "href": "#contact",
+    "show": true
+  },
+  "brand": {
+    "short": "DCX",
+    "full": "DCX System",
+    "logoAlt": "DCX System",
+    "logoSrc": "/logo.png",
+    "faviconSrc": "/favicon.svg"
+  },
+  "hero": {
+    "badge": "DCX System",
+    "title": "Build Your Intelligent Growth System",
+    "titleAccent": "Growth System",
+    "subtitle": "DCX System connects customer data, AI intelligence, CRM, and automation into one unified ecosystem – transforming data into decisions and measurable business growth.",
+    "features": ["Customer Data Platform", "AI Intelligence Layer", "CRM & Loyalty", "Automation", "Data Integration"],
+    "cta": {
+      "label": "Book a Free Consultation",
+      "href": "#contact",
+      "show": true
+    },
+    "statLabel": "Work Completed",
+    "statValue": "2.5K+",
+    "statSub": "Client World"
+  },
+  "whatWeDo": {
+    "eyebrow": "OUR DCX",
+    "title": "WHAT DCX SYSTEM DOES",
+    "b2b": { "title": "B2B", "desc": "DCX System is a B2B AI-driven growth infrastructure company." },
+    "connect": { "title": "Connect", "desc": "We connect websites, apps, LINE, dashboards, and internal tools into one ecosystem." },
+    "design": { "title": "Design", "desc": "We design CDP, CRM, automation, and AI-powered systems." },
+    "ai": { "title": "AI", "desc": "Our systems use AI to enhance segmentation, personalization, and decision-making." },
+    "systemOverview": "System Overview",
+    "core": "AI Growth Intelligence Core",
+    "modules": ["CDP", "AI", "CRM", "AUTO"],
+    "optimization": "Optimization Potential",
+    "optimizationValue": "+85%",
+    "touchpoints": "Integrated touchpoints",
+    "touchpointsValue": "50+",
+    "flow": "Flow Architecture",
+    "flowDesc": "Data > AI Intelligence > CRM > Automation > Revenue"
+  },
+  "problem": {
+    "eyebrow": "THE PROBLEM",
+    "title": "Most businesses don't have a growth system. They have disconnected tools.",
+    "items": [
+      "Disconnected data across platforms",
+      "CRM that doesn't trigger real action",
+      "Unclear marketing performance",
+      "Siloed teams and fragmented workflows"
+    ]
+  },
+  "infrastructure": {
+    "eyebrow": "AI-DRIVEN GROWTH INFRASTRUCTURE",
+    "title": "From data infrastructure to AI intelligence to measurable growth.",
+    "subtitle": "We integrate data, AI intelligence, CRM, and automation into a connected system that transforms fragmented operations into scalable business growth.",
+    "steps": ["Customer Data Foundation", "AI Intelligence Layer", "CRM Activation", "Automation Execution"],
+    "bullets": [
+      "Centralize customer data into an AI-ready foundation",
+      "Apply AI to predict, segment, and personalize",
+      "Activate CRM and loyalty engagement with precision",
+      "Automate journeys using behavior and AI signals",
+      "Connect all platforms into one intelligent ecosystem"
+    ],
+    "flow": "Data → AI Intelligence → Action → Revenue"
+  },
+  "platform": {
+    "eyebrow": "PLATFORM MODULES",
+    "title": "One platform. Multiple intelligence layers.",
+    "modules": [
+      { "title": "Customer Data Platform (CDP)", "desc": "Unify customer data into a single source of truth, structured for AI-driven analysis." },
+      { "title": "AI Intelligence Layer", "desc": "Apply AI to segment, predict, and generate actionable insights across your data ecosystem." },
+      { "title": "CRM & Loyalty Engine", "desc": "Drive retention with AI-assisted segmentation and personalized engagement journeys." },
+      { "title": "Automation Engine", "desc": "Activate workflows using behavior signals and AI-triggered decision logic." },
+      { "title": "API & Integration Layer", "desc": "Connect platforms into one unified, AI-enabled data infrastructure." },
+      { "title": "Analytics Dashboard", "desc": "Transform data into predictive insights with AI-assisted decision support." }
+    ]
+  },
+  "whoWeServe": {
+    "title": "Built for organizations that need connected, intelligent growth systems.",
+    "subtitle": "DCX works with teams that need AI-ready customer data, CRM precision, automation, and integrated business infrastructure.",
+    "industries": ["Enterprise & Corporate", "Retail & Loyalty", "Real Estate", "Media & Content", "Financial Services", "Public Sector"]
+  },
+  "insightsPreview": {
+    "eyebrow": "Insights & Resources",
+    "title": "Practical thinking for AI, CRM, customer data, and growth systems.",
+    "viewMore": {
+      "label": "View more",
+      "href": "/insights",
+      "show": true
+    }
+  },
+  "insights": {
+    "eyebrow": "Insights & Resources",
+    "title": "Practical thinking for AI, CRM, customer data, and growth systems.",
+    "description": "Practical thinking for AI, CRM, customer data, and growth systems from DCX System.",
+    "listing": {
+      "searchLabel": "Search insights",
+      "searchPlaceholder": "Search by title or topic…",
+      "noResults": "No posts match your search.",
+      "clearSearch": "Clear",
+      "showing": "Showing {from}–{to} of {total}",
+      "pagination": "Pagination",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {total}",
+      "readMore": "Read more"
+    },
+    "tabs": [
+      { "id": "all", "label": "All Insights", "href": "/insights", "show": true },
+      {
+        "id": "news",
+        "label": "News",
+        "href": "/insights/news",
+        "show": true,
+        "description": "Company news, product updates, and announcements from DCX System.",
+        "metaTitle": "News | DCX System",
+        "metaDescription": "Latest news and announcements from DCX System on AI, CRM, and growth infrastructure."
+      },
+      {
+        "id": "articles",
+        "label": "Articles",
+        "href": "/insights/articles",
+        "show": true,
+        "description": "In-depth guides and practical thinking on AI, CRM, customer data, and growth systems.",
+        "metaTitle": "Articles | DCX System",
+        "metaDescription": "Long-form articles on AI-driven customer data, CRM, automation, and intelligent growth."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "UNDERSTAND DCX SYSTEM",
+    "title": "Services, use cases, and business impact - explained clearly.",
+    "subtitle": "Explore how DCX combines customer data, AI intelligence, CRM precision, and automation to help organizations create smarter growth systems.",
+    "items": [
+      { "q": "What is DCX System?", "a": "DCX System is a B2B AI-driven growth infrastructure company that integrates CDP, CRM, automation, and system integration into one unified business ecosystem." },
+      { "q": "How does AI work within DCX System?", "a": "AI is embedded across data, CRM, and automation layers to enable segmentation, prediction, and real-time decision-making." },
+      { "q": "Who is DCX System for?", "a": "DCX is designed for enterprises and organizations that need scalable, connected systems for customer data and growth." },
+      { "q": "What problems does DCX solve?", "a": "DCX solves fragmented data, disconnected tools, and inefficient workflows by integrating systems and applying AI intelligence." }
+    ]
+  },
+  "contact": {
+    "title": "Let's build your intelligent growth system.",
+    "subtitle": "Whether you are building your CDP foundation, integrating AI into CRM, or designing automation that scales, DCX can help architect the next phase of your growth.",
+    "cta": "Contact Us Now!",
+    "ctaSub": "Looking to transform your business?",
+    "submit": "Submit Business Inquiry",
+    "emailCta": {
+      "label": "contact@dcxsystem.com",
+      "href": "mailto:contact@dcxsystem.com",
+      "show": true
+    },
+    "formAriaLabel": "Business inquiry",
+    "fields": {
+      "name": "Full Name",
+      "email": "Email",
+      "phone": "Phone Number",
+      "company": "Company Name",
+      "jobTitle": "Job Title",
+      "industry": "Industry",
+      "companySize": "Company Size",
+      "primaryInterest": "Primary Interest",
+      "projectTimeline": "Project Timeline",
+      "currentSystems": "Current Systems/Platforms",
+      "brief": "Project Brief"
+    },
+    "placeholders": {
+      "name": "Your full name",
+      "email": "name@company.com",
+      "phone": "Phone Number",
+      "company": "Your Company",
+      "jobTitle": "Your role",
+      "currentSystems": "e.g. Salesforce, LINE OA, HubSpot, Internal CRM, website CMS",
+      "brief": "Tell us about your business objective, customer journey challenges, data issues, or system integration needs."
+    },
+    "industries": [
+      "Enterprise & Corporate",
+      "Retail & Loyalty",
+      "Real Estate",
+      "Media & Content",
+      "Financial Services",
+      "Public Sector",
+      "Other"
+    ],
+    "companySizes": [
+      "1-10 employees",
+      "11-50 employees",
+      "51-200 employees",
+      "201-1,000 employees",
+      "1,000+ employees"
+    ],
+    "primaryInterests": [
+      "Customer Data Platform (CDP)",
+      "AI Intelligence Layer",
+      "CRM & Loyalty",
+      "Automation Engine",
+      "API & Data Integration",
+      "Analytics Dashboard",
+      "Custom Platform Development"
+    ],
+    "projectTimelines": [
+      "Immediately",
+      "Within 1 month",
+      "1-3 months",
+      "3-6 months",
+      "Exploring / Researching"
+    ],
+    "formSettings": {
+      "saveToCms": true,
+      "sendEmail": true,
+      "recipientEmails": ["contact@dcxsystem.com"],
+      "subjectPrefix": "DCX Business Inquiry",
+      "honeypotEnabled": true,
+      "turnstileEnabled": true,
+      "minSubmitSeconds": 3
+    },
+    "formMessages": {
+      "success": "Thank you. Your inquiry has been sent — we will get back to you soon.",
+      "error": "We could not send your message. Please try again or email us directly.",
+      "sending": "Sending…",
+      "spam": "Your submission could not be verified. Please try again.",
+      "apiUnavailable": "Contact service is not running. For local dev, run npm run pages:dev in another terminal (port 8788), then reload this page.",
+      "cmsNotConfigured": "Form storage is not configured on the server (missing Sanity write token)."
+    }
+  },
+  "footer": {
+    "company": "Company",
+    "legal": "Term & Condition",
+    "privacy": "Privacy Policy",
+    "credit": "© 2026 All rights reserved. Website Development by Cipher Co., Ltd.",
+    "description": "DCX System connects customer data, AI intelligence, CRM, and automation into one unified ecosystem – transforming data into decisions and measurable business growth."
+  },
+  "a11y": {
+    "skipToContent": "Skip to content"
+  },
+  "article": {
+    "home": "Home",
+    "backToCategory": "← Back to {category}",
+    "readingTime": "{minutes} min read",
+    "share": "Share",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "shareOnLinkedIn": "Share on LinkedIn",
+    "shareOnX": "Share on X",
+    "nativeShare": "Share",
+    "sharePrompt": "Found this useful? Share it with your team.",
+    "related": "Related insights",
+    "relatedSubtitle": "More from DCX on AI, customer data, and growth systems.",
+    "ctaTitle": "Ready to build your intelligent growth system?",
+    "ctaSubtitle": "Talk to DCX about CDP, AI, CRM, and automation tailored to your business.",
+    "cta": {
+      "label": "Book a Free Consultation",
+      "href": "#contact",
+      "show": true
+    }
+  },
+  "meta": {
+    "homeTitle": "DCX System — Build Your Intelligent Growth System",
+    "homeDescription": "DCX System connects customer data, AI intelligence, CRM, and automation into one unified ecosystem for measurable business growth.",
+    "insightsTitle": "Insights & Resources | DCX System",
+    "insightsDescription": "Practical thinking for AI, CRM, customer data, and growth systems from DCX System."
+  }
+}

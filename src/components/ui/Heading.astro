@@ -1,0 +1,30 @@
+---
+import { cn } from '../../lib/utils';
+
+type Level = 'display-xl' | 'display-lg' | 'h1' | 'h2' | 'h3' | 'h4';
+
+interface Props {
+  level?: Level;
+  as?: 'h1' | 'h2' | 'h3' | 'h4' | 'p';
+  class?: string;
+  balance?: boolean;
+}
+
+const { level = 'h2', as, class: className = '', balance = true } = Astro.props;
+
+const typeClass = {
+  'display-xl': 'type-display-xl',
+  'display-lg': 'type-display-lg',
+  h1: 'type-h1',
+  h2: 'type-h2',
+  h3: 'type-h3',
+  h4: 'type-h4',
+}[level];
+
+const defaultTag = level.startsWith('display') ? 'h1' : level;
+const Tag = as ?? defaultTag;
+---
+
+<Tag class={cn(typeClass, balance && 'type-balance', 'text-text-1', className)}>
+  <slot />
+</Tag>

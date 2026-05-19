@@ -1,0 +1,70 @@
+---
+/**
+ * FAQ — accessible accordion with smooth height animation.
+ */
+import Section from '../ui/Section.astro';
+import type { FAQItem } from '../../types/blocks';
+import type { ContainerSize, SectionSpacing } from '../../lib/design-system';
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  items: FAQItem[];
+  spacing?: SectionSpacing;
+  containerSize?: ContainerSize;
+  class?: string;
+}
+
+const {
+  id,
+  eyebrow,
+  title,
+  subtitle,
+  items,
+  spacing = 'lg',
+  containerSize = 'default',
+  class: className = '',
+} = Astro.props;
+---
+
+<Section
+  id={id}
+  eyebrow={eyebrow}
+  title={title}
+  subtitle={subtitle}
+  spacing={spacing}
+  containerSize={containerSize}
+  align="center"
+  class={className}
+>
+  <div class="space-y-3" role="region" aria-label={title ?? 'Frequently asked questions'}>
+    {items.map((item, index) => (
+      <details
+        id={id ? `${id}-item-${index}` : undefined}
+        class="faq-item group card-shine rounded-card border border-border bg-card shadow-card"
+      >
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5 type-h4 text-text-1 marker:hidden focus-ring rounded-card">
+          <span class="pr-2 leading-snug">{item.question}</span>
+          <span class="faq-icon text-violet-lt" aria-hidden="true">
+            <span class="faq-icon-line faq-icon-line--h"></span>
+            <span class="faq-icon-line faq-icon-line--v"></span>
+          </span>
+        </summary>
+        <div class="faq-panel">
+          <div class="faq-panel-inner font-thai type-body-sm border-t border-border px-5 pb-4 pt-3 text-text-2 sm:px-6 sm:pb-5 sm:pt-4">
+            <p>{item.answer}</p>
+          </div>
+        </div>
+      </details>
+    ))}
+  </div>
+</Section>
+
+<script>
+  import { initFaqAccordion } from '../../scripts/faqAccordion';
+
+  initFaqAccordion();
+  document.addEventListener('astro:page-load', () => initFaqAccordion());
+</script>

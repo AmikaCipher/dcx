@@ -1,0 +1,53 @@
+---
+/** Decorative “conversation / consult” graphic — inline, no extra requests. */
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<div class:list={['contact-visual relative mx-auto w-full max-w-[16rem]', className]} aria-hidden="true">
+  <div class="contact-visual-glow pointer-events-none absolute inset-0 rounded-2xl"></div>
+
+  <div class="relative flex flex-col gap-3">
+    <div class="ml-0 max-w-[85%] rounded-2xl rounded-tl-sm border border-violet/25 bg-violet/10 px-3.5 py-2.5">
+      <div class="mb-1.5 h-1.5 w-12 rounded-full bg-violet-lt/50"></div>
+      <div class="h-1 w-20 rounded-full bg-white/15"></div>
+      <div class="mt-1 h-1 w-14 rounded-full bg-white/10"></div>
+    </div>
+
+    <div class="ml-auto max-w-[78%] rounded-2xl rounded-tr-sm border border-teal/30 bg-teal/10 px-3.5 py-2.5">
+      <div class="mb-1.5 flex items-center gap-1.5">
+        <span class="h-4 w-4 rounded-full bg-teal/40"></span>
+        <span class="h-1.5 w-10 rounded-full bg-teal/60"></span>
+      </div>
+      <div class="h-1 w-16 rounded-full bg-white/20"></div>
+    </div>
+
+    <div class="flex items-center justify-center gap-2 py-1">
+      <span class="h-2 w-2 rounded-full bg-violet shadow-[0_0_8px_rgba(109,67,245,0.6)]"></span>
+      <span class="h-px w-8 bg-linear-to-r from-violet/50 via-teal/50 to-rose/50"></span>
+      <span class="flex h-8 w-8 items-center justify-center rounded-full border border-rose/30 bg-rose/10">
+        <svg class="h-4 w-4 text-rose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 6v6l4 2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="12" cy="12" r="9" />
+        </svg>
+      </span>
+      <span class="h-px w-8 bg-linear-to-r from-rose/50 via-teal/50 to-violet/50"></span>
+      <span class="h-2 w-2 rounded-full bg-teal shadow-[0_0_8px_rgba(25,201,164,0.5)]"></span>
+    </div>
+
+    <div class="rounded-xl border border-white/8 bg-ink-2/60 px-3 py-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="type-caption font-bold text-violet-lt">Consult</span>
+        <span class="rounded-md bg-teal/20 px-2 py-0.5 type-caption font-semibold text-teal">Live</span>
+      </div>
+      <div class="mt-2 flex gap-1">
+        <span class="h-6 flex-1 rounded-md bg-violet/20"></span>
+        <span class="h-6 flex-1 rounded-md bg-violet/30 ring-1 ring-violet/50"></span>
+        <span class="h-6 flex-1 rounded-md bg-violet/15"></span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+---
+import HeroBlock from '../blocks/Hero.astro';
+import HeroVisual from '../illustrations/HeroVisual.astro';
+import { mapHeroProps } from '../../lib/block-mappers';
+import type { Dictionary } from '../../lib/i18n';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  dict: Dictionary;
+  lang: Lang;
+}
+
+const { dict, lang } = Astro.props;
+const hero = mapHeroProps(dict, lang);
+---
+
+<HeroBlock {...hero}>
+  <HeroVisual slot="visual" />
+</HeroBlock>

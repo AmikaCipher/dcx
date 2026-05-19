@@ -1,0 +1,267 @@
+{
+  "_comment": "ข้อความสำรอง + ใช้ seed เข้า Sanity — แก้จริงที่ Studio → Site content → Site copy",
+  "headerCta": {
+    "label": "จองปรึกษาฟรี",
+    "href": "#contact",
+    "show": true
+  },
+  "brand": {
+    "short": "DCX",
+    "full": "DCX System",
+    "logoAlt": "ดีซีเอ็กซ์ ซิสเต็ม",
+    "logoSrc": "/logo.png",
+    "faviconSrc": "/favicon.svg"
+  },
+  "hero": {
+    "badge": "DCX System",
+    "title": "สร้างระบบเติบโตอัจฉริยะ",
+    "titleAccent": "ของคุณ",
+    "subtitle": "DCX System เชื่อมข้อมูลลูกค้า ปัญญาประดิษฐ์ AI CRM และระบบอัตโนมัติเข้าด้วยกันในระบบนิเวศเดียว — เปลี่ยนข้อมูลเป็นทางเลือกและการเติบโตทางธุรกิจที่วัดผลได้",
+    "features": ["Customer Data Platform", "AI Intelligence Layer", "CRM & Loyalty", "Automation", "Data Integration"],
+    "cta": {
+      "label": "จองปรึกษาฟรี",
+      "href": "#contact",
+      "show": true
+    },
+    "statLabel": "งานที่สำเร็จ",
+    "statValue": "2.5K+",
+    "statSub": "ลูกค้าทั่วโลก"
+  },
+  "whatWeDo": {
+    "eyebrow": "OUR DCX",
+    "title": "DCX SYSTEM ทำอะไร",
+    "b2b": { "title": "B2B", "desc": "DCX System คือบริษัทโครงสร้างพื้นฐานการเติบโตที่ขับเคลื่อนด้วย AI สำหรับธุรกิจ B2B" },
+    "connect": { "title": "Connect", "desc": "เราเชื่อมเว็บไซต์ แอป LINE แดชบอร์ด และเครื่องมือภายในเข้าสู่ระบบนิเวศเดียว" },
+    "design": { "title": "Design", "desc": "เราออกแบบ CDP CRM ระบบอัตโนมัติ และระบบที่ขับเคลื่อนด้วย AI" },
+    "ai": { "title": "AI", "desc": "ระบบของเราใช้ AI เพื่อเสริมการแบ่งกลุ่ม การปรับแต่งส่วนบุคคล และการตัดสินใจ" },
+    "systemOverview": "ภาพรวมระบบ",
+    "core": "AI Growth Intelligence Core",
+    "modules": ["CDP", "AI", "CRM", "AUTO"],
+    "optimization": "ศักยภาพการเพิ่มประสิทธิภาพ",
+    "optimizationValue": "+85%",
+    "touchpoints": "จุดสัมผัสที่เชื่อมต่อ",
+    "touchpointsValue": "50+",
+    "flow": "สถาปัตยกรรมการไหล",
+    "flowDesc": "Data > AI Intelligence > CRM > Automation > Revenue"
+  },
+  "problem": {
+    "eyebrow": "ปัญหา",
+    "title": "ธุรกิจส่วนใหญ่ไม่มีระบบเติบโต แต่มีเครื่องมือที่ไม่เชื่อมต่อกัน",
+    "items": [
+      "ข้อมูลที่ไม่เชื่อมต่อกันระหว่างแพลตฟอร์ม",
+      "CRM ที่ไม่กระตุ้นการดำเนินการจริง",
+      "ประสิทธิภาพการตลาดที่ไม่ชัดเจน",
+      "ทีมที่ทำงานแยกส่วนและเวิร์กโฟลว์ที่กระจัดกระจาย"
+    ]
+  },
+  "infrastructure": {
+    "eyebrow": "โครงสร้างพื้นฐานการเติบโตด้วย AI",
+    "title": "จากโครงสร้างข้อมูลสู่ปัญญา AI และการเติบโตที่วัดผลได้",
+    "subtitle": "เรารวมข้อมูล ปัญญา AI CRM และระบบอัตโนมัติเข้าสู่ระบบที่เชื่อมต่อกัน เปลี่ยนการดำเนินงานที่กระจัดกระจายเป็นการเติบโตทางธุรกิจที่ขยายได้",
+    "steps": ["รากฐานข้อมูลลูกค้า", "ชั้นปัญญา AI", "การเปิดใช้งาน CRM", "การดำเนินการอัตโนมัติ"],
+    "bullets": [
+      "รวมศูนย์ข้อมูลลูกค้าเป็นรากฐานที่พร้อมสำหรับ AI",
+      "ใช้ AI เพื่อทำนาย แบ่งกลุ่ม และปรับแต่งส่วนบุคคล",
+      "เปิดใช้งาน CRM และความภักดีด้วยความแม่นยำ",
+      "ทำให้เส้นทางลูกค้าอัตโนมัติด้วยพฤติกรรมและสัญญาณ AI",
+      "เชื่อมทุกแพลตฟอร์มเข้าสู่ระบบนิเวศอัจฉริยะเดียว"
+    ],
+    "flow": "Data → AI Intelligence → Action → Revenue"
+  },
+  "platform": {
+    "eyebrow": "โมดูลแพลตฟอร์ม",
+    "title": "แพลตฟอร์มเดียว หลายชั้นปัญญา",
+    "modules": [
+      { "title": "Customer Data Platform (CDP)", "desc": "รวมข้อมูลลูกค้าเป็นแหล่งความจริงเดียว โครงสร้างสำหรับการวิเคราะห์ด้วย AI" },
+      { "title": "AI Intelligence Layer", "desc": "ใช้ AI แบ่งกลุ่ม ทำนาย และสร้างอินไซท์ที่นำไปปฏิบัติได้" },
+      { "title": "CRM & Loyalty Engine", "desc": "เพิ่มการรักษาลูกค้าด้วยการแบ่งกลุ่มและเส้นทางที่ปรับแต่งส่วนบุคคล" },
+      { "title": "Automation Engine", "desc": "เปิดใช้งานเวิร์กโฟลว์ด้วยสัญญาณพฤติกรรมและตรรกะการตัดสินใจด้วย AI" },
+      { "title": "API & Integration Layer", "desc": "เชื่อมแพลตฟอร์มเข้าสู่โครงสร้างข้อมูลที่เปิดใช้ AI" },
+      { "title": "Analytics Dashboard", "desc": "เปลี่ยนข้อมูลเป็นอินไซท์เชิงทำนายพร้อมการสนับสนุนการตัดสินใจด้วย AI" }
+    ]
+  },
+  "whoWeServe": {
+    "title": "สร้างมาเพื่อองค์กรที่ต้องการระบบเติบโตอัจฉริยะที่เชื่อมต่อกัน",
+    "subtitle": "DCX ทำงานกับทีมที่ต้องการข้อมูลลูกค้าพร้อม AI CRM ที่แม่นยำ ระบบอัตโนมัติ และโครงสร้างพื้นฐานธุรกิจที่บูรณาการ",
+    "industries": ["องค์กรและบริษัท", "ค้าปลีกและความภักดี", "อสังหาริมทรัพย์", "สื่อและคอนเทนต์", "บริการทางการเงิน", "ภาครัฐ"]
+  },
+  "insightsPreview": {
+    "eyebrow": "อินไซท์และทรัพยากร",
+    "title": "ความคิดเชิงปฏิบัติสำหรับ AI CRM ข้อมูลลูกค้า และระบบเติบโต",
+    "viewMore": {
+      "label": "ดูเพิ่มเติม",
+      "href": "/insights",
+      "show": true
+    }
+  },
+  "insights": {
+    "eyebrow": "อินไซท์และทรัพยากร",
+    "title": "ความคิดเชิงปฏิบัติสำหรับ AI CRM ข้อมูลลูกค้า และระบบเติบโต",
+    "description": "ความคิดเชิงปฏิบัติเกี่ยวกับ AI CRM ข้อมูลลูกค้า และระบบเติบโตจาก DCX System",
+    "listing": {
+      "searchLabel": "ค้นหาอินไซท์",
+      "searchPlaceholder": "ค้นหาจากชื่อหรือหัวข้อ…",
+      "noResults": "ไม่พบบทความที่ตรงกับการค้นหา",
+      "clearSearch": "ล้าง",
+      "showing": "แสดง {from}–{to} จาก {total}",
+      "pagination": "การแบ่งหน้า",
+      "previous": "ก่อนหน้า",
+      "next": "ถัดไป",
+      "pageOf": "หน้า {page} จาก {total}",
+      "readMore": "อ่านต่อ"
+    },
+    "tabs": [
+      { "id": "all", "label": "อินไซท์ทั้งหมด", "href": "/insights", "show": true },
+      {
+        "id": "news",
+        "label": "ข่าว",
+        "href": "/insights/news",
+        "show": true,
+        "description": "ข่าวบริษัท อัปเดตผลิตภัณฑ์ และประกาศจาก DCX System",
+        "metaTitle": "ข่าว | DCX System",
+        "metaDescription": "ข่าวและประกาศล่าสุดจาก DCX System เกี่ยวกับ AI CRM และโครงสร้างพื้นฐานเพื่อการเติบโต"
+      },
+      {
+        "id": "articles",
+        "label": "บทความ",
+        "href": "/insights/articles",
+        "show": true,
+        "description": "คู่มือเชิงลึกและความคิดเชิงปฏิบัติเกี่ยวกับ AI CRM ข้อมูลลูกค้า และระบบเติบโต",
+        "metaTitle": "บทความ | DCX System",
+        "metaDescription": "บทความเชิงลึกเกี่ยวกับข้อมูลลูกค้า AI CRM ระบบอัตโนมัติ และการเติบโตอย่างชาญฉลาด"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "ทำความเข้าใจ DCX SYSTEM",
+    "title": "บริการ กรณีใช้งาน และผลกระทบทางธุรกิจ — อธิบายอย่างชัดเจน",
+    "subtitle": "สำรวจว่า DCX รวมข้อมูลลูกค้า ปัญญา AI CRM และระบบอัตโนมัติอย่างไรเพื่อสร้างระบบเติบโตที่ฉลาดขึ้น",
+    "items": [
+      { "q": "DCX System คืออะไร?", "a": "DCX System คือบริษัทโครงสร้างพื้นฐานการเติบโต B2B ที่ขับเคลื่อนด้วย AI รวม CDP CRM ระบบอัตโนมัติ และการบูรณาการระบบเข้าด้วยกัน" },
+      { "q": "AI ทำงานอย่างไรใน DCX System?", "a": "AI ฝังอยู่ในชั้นข้อมูล CRM และระบบอัตโนมัติ เพื่อการแบ่งกลุ่ม การทำนาย และการตัดสินใจแบบเรียลไทม์" },
+      { "q": "DCX System เหมาะกับใคร?", "a": "DCX ออกแบบมาสำหรับองค์กรที่ต้องการระบบที่เชื่อมต่อและขยายได้สำหรับข้อมูลลูกค้าและการเติบโต" },
+      { "q": "DCX แก้ปัญหาอะไร?", "a": "DCX แก้ปัญหาข้อมูลที่กระจัดกระจาย เครื่องมือที่ไม่เชื่อมต่อ และเวิร์กโฟลว์ที่ไม่มีประสิทธิภาพ ด้วยการบูรณาการระบบและปัญญา AI" }
+    ]
+  },
+  "contact": {
+    "title": "มาสร้างระบบเติบโตอัจฉริยะของคุณกัน",
+    "subtitle": "ไม่ว่าคุณจะสร้างรากฐาน CDP บูรณาการ AI เข้ากับ CRM หรือออกแบบระบบอัตโนมัติที่ขยายได้ DCX พร้อมช่วยออกแบบขั้นต่อไปของการเติบโต",
+    "cta": "ติดต่อเราตอนนี้!",
+    "ctaSub": "พร้อมเปลี่ยนธุรกิจของคุณ?",
+    "submit": "ส่งคำขอธุรกิจ",
+    "emailCta": {
+      "label": "contact@dcxsystem.com",
+      "href": "mailto:contact@dcxsystem.com",
+      "show": true
+    },
+    "formAriaLabel": "แบบฟอร์มติดต่อธุรกิจ",
+    "fields": {
+      "name": "ชื่อ-นามสกุล",
+      "email": "อีเมล",
+      "phone": "เบอร์โทรศัพท์",
+      "company": "ชื่อบริษัท",
+      "jobTitle": "ตำแหน่ง",
+      "industry": "อุตสาหกรรม",
+      "companySize": "ขนาดบริษัท",
+      "primaryInterest": "ความสนใจหลัก",
+      "projectTimeline": "ไทม์ไลน์โปรเจกต์",
+      "currentSystems": "ระบบ/แพลตฟอร์มปัจจุบัน",
+      "brief": "รายละเอียดโปรเจกต์"
+    },
+    "placeholders": {
+      "name": "ชื่อ-นามสกุลของคุณ",
+      "email": "name@company.com",
+      "phone": "เบอร์โทรศัพท์",
+      "company": "ชื่อบริษัท",
+      "jobTitle": "ตำแหน่งของคุณ",
+      "currentSystems": "เช่น Salesforce, LINE OA, HubSpot, CRM ภายใน, CMS เว็บไซต์",
+      "brief": "บอกเราเกี่ยวกับเป้าหมายธุรกิจ ความท้าทาย customer journey ปัญหาข้อมูล หรือความต้องการบูรณาการระบบ"
+    },
+    "industries": [
+      "องค์กรและบริษัท",
+      "ค้าปลีกและ Loyalty",
+      "อสังหาริมทรัพย์",
+      "สื่อและคอนเทนต์",
+      "การเงิน",
+      "ภาครัฐ",
+      "อื่น ๆ"
+    ],
+    "companySizes": [
+      "พนักงาน 1–10 คน",
+      "พนักงาน 11–50 คน",
+      "พนักงาน 51–200 คน",
+      "พนักงาน 201–1,000 คน",
+      "พนักงาน 1,000+ คน"
+    ],
+    "primaryInterests": [
+      "Customer Data Platform (CDP)",
+      "AI Intelligence Layer",
+      "CRM & Loyalty",
+      "Automation Engine",
+      "API & Data Integration",
+      "Analytics Dashboard",
+      "Custom Platform Development"
+    ],
+    "projectTimelines": [
+      "ทันที",
+      "ภายใน 1 เดือน",
+      "1–3 เดือน",
+      "3–6 เดือน",
+      "กำลังสำรวจ/วิจัย"
+    ],
+    "formSettings": {
+      "saveToCms": true,
+      "sendEmail": true,
+      "recipientEmails": ["contact@dcxsystem.com"],
+      "subjectPrefix": "DCX Business Inquiry",
+      "honeypotEnabled": true,
+      "turnstileEnabled": true,
+      "minSubmitSeconds": 3
+    },
+    "formMessages": {
+      "success": "ขอบคุณ เราได้รับคำขอของคุณแล้ว — ทีมงานจะติดต่อกลับโดยเร็ว",
+      "error": "ไม่สามารถส่งข้อความได้ กรุณาลองอีกครั้งหรืออีเมลถึงเราโดยตรง",
+      "sending": "กำลังส่ง…",
+      "spam": "ไม่สามารถยืนยันการส่งได้ กรุณาลองอีกครั้ง",
+      "apiUnavailable": "บริการติดต่อยังไม่พร้อม สำหรับ dev ให้รัน npm run pages:dev (พอร์ต 8788) แล้วรีเฟรชหน้านี้",
+      "cmsNotConfigured": "ยังไม่ได้ตั้งค่าการบันทึกฟอร์มบนเซิร์ฟเวอร์ (ไม่มี Sanity write token)"
+    }
+  },
+  "footer": {
+    "company": "บริษัท",
+    "legal": "ข้อกำหนด",
+    "privacy": "นโยบายความเป็นส่วนตัว",
+    "credit": "© 2026 สงวนลิขสิทธิ์ พัฒนาเว็บไซต์โดย Cipher Co., Ltd.",
+    "description": "DCX System เชื่อมข้อมูลลูกค้า ปัญญาประดิษฐ์ AI CRM และระบบอัตโนมัติเข้าด้วยกันในระบบนิเวศเดียว"
+  },
+  "a11y": {
+    "skipToContent": "ข้ามไปเนื้อหาหลัก"
+  },
+  "article": {
+    "home": "หน้าแรก",
+    "backToCategory": "← กลับไป {category}",
+    "readingTime": "อ่าน {minutes} นาที",
+    "share": "แชร์",
+    "copyLink": "คัดลอกลิงก์",
+    "copied": "คัดลอกแล้ว",
+    "shareOnLinkedIn": "แชร์บน LinkedIn",
+    "shareOnX": "แชร์บน X",
+    "nativeShare": "แชร์",
+    "sharePrompt": "มีประโยชน์? แชร์ให้ทีมของคุณ",
+    "related": "บทความที่เกี่ยวข้อง",
+    "relatedSubtitle": "เนื้อหาเพิ่มเติมจาก DCX เกี่ยวกับ AI ข้อมูลลูกค้า และระบบเติบโต",
+    "ctaTitle": "พร้อมสร้างระบบเติบโตอัจฉริยะ?",
+    "ctaSubtitle": "พูดคุยกับ DCX เรื่อง CDP AI CRM และระบบอัตโนมัติที่เหมาะกับธุรกิจคุณ",
+    "cta": {
+      "label": "จองปรึกษาฟรี",
+      "href": "#contact",
+      "show": true
+    }
+  },
+  "meta": {
+    "homeTitle": "DCX System — สร้างระบบเติบโตอัจฉริยะของคุณ",
+    "homeDescription": "DCX System เชื่อมข้อมูลลูกค้า ปัญญา AI CRM และระบบอัตโนมัติในระบบนิเวศเดียวเพื่อการเติบโตทางธุรกิจที่วัดผลได้",
+    "insightsTitle": "อินไซท์และทรัพยากร | DCX System",
+    "insightsDescription": "ความคิดเชิงปฏิบัติเกี่ยวกับ AI CRM ข้อมูลลูกค้า และระบบเติบโตจาก DCX System"
+  }
+}

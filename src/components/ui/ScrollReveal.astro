@@ -1,0 +1,30 @@
+---
+/** One lightweight script per page — only animates [data-reveal] when in view. */
+---
+
+<script>
+  function initReveal() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-revealed'));
+      return;
+    }
+    const els = document.querySelectorAll('[data-reveal]:not(.is-revealed)');
+    if (!els.length) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-revealed');
+          io.unobserve(entry.target);
+        }
+      },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.08 },
+    );
+
+    els.forEach((el) => io.observe(el));
+  }
+
+  initReveal();
+  document.addEventListener('astro:page-load', initReveal);
+</script>

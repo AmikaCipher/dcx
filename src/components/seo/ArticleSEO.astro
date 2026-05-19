@@ -1,0 +1,128 @@
+---
+import SEO from './SEO.astro';
+import { readingDurationIso } from '../../lib/readingTime';
+import type { Lang } from '../../i18n/ui';
+import type { PostAuthor } from '../../types/post';
+
+interface Props {
+  title: string;
+  description: string;
+  socialTitle?: string;
+  image?: string;
+  imageAlt?: string;
+  canonical: string;
+  lang: Lang;
+  noindex?: boolean;
+  publishedAt: string;
+  modifiedAt?: string;
+  author?: PostAuthor;
+  section?: string;
+  readingMinutes?: number;
+  favicon?: string;
+}
+
+const {
+  title,
+  description,
+  socialTitle,
+  image,
+  imageAlt,
+  canonical,
+  lang,
+  noindex = false,
+  publishedAt,
+  modifiedAt,
+  author,
+  section,
+  readingMinutes,
+  favicon,
+} = Astro.props;
+
+const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://dcxsystem.com';
+const headline = socialTitle ?? title.replace(/ \| DCX System$/, '');
+---
+
+<SEO
+  title={title}
+  socialTitle={headline}
+  description={description}
+  image={image}
+  imageAlt={imageAlt}
+  canonical={canonical}
+  lang={lang}
+  noindex={noindex}
+  type="article"
+  favicon={favicon}
+/>
+
+{author?.name && <meta name="author" content={author.name} />}
+
+<meta property="article:published_time" content={publishedAt} />
+{modifiedAt && <meta property="article:modified_time" content={modifiedAt} />}
+{author?.name && <meta property="article:author" content={author.name} />}
+{section && <meta property="article:section" content={section} />}
+
+<script
+  type="application/ld+json"
+  set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline,
+    description,
+    image: image ? [image] : undefined,
+    datePublished: publishedAt,
+    dateModified: modifiedAt ?? publishedAt,
+    ...(readingMinutes
+      ? { timeRequired: readingDurationIso(readingMinutes) }
+      : {}),
+    author: author?.name
+      ? { '@type': 'Person', name: author.name, jobTitle: author.role }
+      : { '@type': 'Organization', name: 'DCX System' },
+    publisher: {
+      '@type': 'Organization',
+      name: 'DCX System',
+      logo: { '@type': 'ImageObject', url: new URL('/logo.png', site).href },
+    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    inLanguage: 'en-US',
+    articleSection: section,
+  })}
+/>
+
+<script
+  type="application/ld+json"
+  set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: `${site}/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Insights',
+        item: `${site}/insights`,
+      },
+      ...(section
+        ? [
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: section,
+              item: canonical.replace(/\/[^/]+$/, ''),
+            },
+          ]
+        : []),
+      {
+        '@type': 'ListItem',
+        position: section ? 4 : 3,
+        name: headline,
+        item: canonical,
+      },
+    ],
+  })}
+/>

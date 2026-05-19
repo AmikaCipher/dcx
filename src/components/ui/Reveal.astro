@@ -1,0 +1,19 @@
+---
+/**
+ * Scroll-reveal wrapper — pairs with ScrollReveal.astro (Intersection Observer).
+ */
+import { cn } from '../../lib/utils';
+
+interface Props {
+  class?: string;
+  /** Stagger index 0–5 for child lists */
+  delay?: 0 | 1 | 2 | 3 | 4 | 5;
+}
+
+const { class: className = '', delay } = Astro.props;
+const delayClass = delay !== undefined ? `reveal-delay-${delay}` : '';
+---
+
+<div class={cn('reveal', delayClass, className)} data-reveal>
+  <slot />
+</div>

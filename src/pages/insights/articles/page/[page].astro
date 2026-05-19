@@ -1,0 +1,29 @@
+---
+import InsightsLayout from '../../../../layouts/InsightsLayout.astro';
+import InsightsListing from '../../../../components/insights/InsightsListing.astro';
+import { getLangFromUrl } from '../../../../i18n/ui';
+import { loadSiteContent } from '../../../../lib/content';
+import {
+  buildInsightsListingPaths,
+  loadInsightsListing,
+  resolveInsightsListingLabels,
+} from '../../../../lib/insightsListing';
+
+export async function getStaticPaths() {
+  return buildInsightsListingPaths('articles');
+}
+
+const pageNum = Number(Astro.params.page);
+if (!pageNum || pageNum < 2) {
+  return Astro.redirect('/insights/articles');
+}
+
+const lang = getLangFromUrl(Astro.url);
+const listing = await loadInsightsListing({ category: 'articles', page: pageNum });
+const dict = await loadSiteContent(lang);
+const labels = resolveInsightsListingLabels(dict, lang);
+---
+
+<InsightsLayout activeTab="articles">
+  <InsightsListing {...listing} labels={labels} />
+</InsightsLayout>

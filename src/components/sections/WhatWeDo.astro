@@ -1,0 +1,139 @@
+---
+import Section from '../ui/Section.astro';
+import Card from '../ui/Card.astro';
+import Reveal from '../ui/Reveal.astro';
+import FeatureIcon from '../ui/FeatureIcon.astro';
+import FlowPipeline from '../ui/FlowPipeline.astro';
+import type { Dictionary } from '../../lib/i18n';
+import type { FeatureIconName } from '../../lib/feature-icons';
+
+interface Props {
+  dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+
+const pillars: { item: { title: string; desc: string }; icon: FeatureIconName }[] = [
+  { item: dict.whatWeDo.b2b, icon: 'b2b' },
+  { item: dict.whatWeDo.connect, icon: 'connect' },
+  { item: dict.whatWeDo.design, icon: 'design' },
+  { item: dict.whatWeDo.ai, icon: 'ai' },
+];
+
+const flowSteps = dict.whatWeDo.flowDesc.split(/\s*>\s*/).filter(Boolean);
+const moduleColors = [
+  'border-violet/35 bg-violet/15 text-violet-lt',
+  'border-violet-lt/30 bg-white/5 text-text-1',
+  'border-teal/35 bg-teal/10 text-teal',
+  'border-rose/35 bg-rose/10 text-rose',
+];
+---
+
+<Section id="solutions" eyebrow={dict.whatWeDo.eyebrow} title={dict.whatWeDo.title} variant="alt">
+  <!-- Pillars: equal-height row -->
+  <ul class="mb-6 grid list-none gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5" role="list">
+    {pillars.map(({ item, icon }, i) => (
+      <li class="h-full">
+        <Reveal delay={(i % 4) as 0 | 1 | 2 | 3} class="h-full">
+          <Card
+            as="article"
+            padding="md"
+            class="card-shine group flex h-full min-h-[11rem] flex-col border-white/6 bg-card/80"
+          >
+            <span
+              class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-violet/25 bg-violet-muted text-violet-lt transition-luxury group-hover:border-violet/45 group-hover:shadow-glow"
+              aria-hidden="true"
+            >
+              <FeatureIcon name={icon} class="h-5 w-5" />
+            </span>
+            <h3 class="type-h4 mb-2 text-violet-lt">{item.title}</h3>
+            <p class="font-thai type-body-sm mt-auto text-text-2">{item.desc}</p>
+          </Card>
+        </Reveal>
+      </li>
+    ))}
+  </ul>
+
+  <!-- Bento: overview + metrics + flow -->
+  <div class="grid gap-4 lg:grid-cols-4 lg:grid-rows-2 lg:gap-5">
+    <!-- System overview — left column, full height -->
+    <Reveal class="lg:col-span-2 lg:row-span-2">
+      <Card
+        padding="lg"
+        class="card-shine relative flex h-full min-h-[18rem] flex-col overflow-hidden border-violet/15 bg-linear-to-br from-card via-card to-violet/10 lg:min-h-full"
+      >
+        <div
+          class="pointer-events-none absolute -right-16 top-1/2 h-48 w-48 -translate-y-1/2 rounded-full bg-violet/15 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          class="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-violet/40 to-transparent"
+          aria-hidden="true"
+        />
+
+        <p class="type-eyebrow relative mb-2">{dict.whatWeDo.systemOverview}</p>
+        <h3 class="type-h2 relative mb-8 max-w-md text-text-1">{dict.whatWeDo.core}</h3>
+
+        <div class="relative mt-auto">
+          <p class="type-caption mb-3 text-text-3">Core modules</p>
+          <div
+            class="flex items-center gap-1 rounded-xl border border-white/6 bg-ink-2/50 p-3"
+            role="list"
+          >
+            {dict.whatWeDo.modules.map((mod, i) => (
+              <span class="contents">
+                {i > 0 && <span class="shrink-0 px-0.5 text-text-3">›</span>}
+                <span
+                  class:list={[
+                    'flex flex-1 items-center justify-center rounded-lg border px-2 py-2 type-caption font-bold',
+                    moduleColors[i % moduleColors.length],
+                  ]}
+                >
+                  {mod}
+                </span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </Card>
+    </Reveal>
+
+    <!-- Metrics — equal twins -->
+    <Reveal delay={1} class="lg:col-span-1">
+      <Card
+        padding="md"
+        class="card-shine flex h-full min-h-[8.5rem] flex-col justify-between border-teal/10 bg-linear-to-b from-teal/5 to-transparent"
+      >
+        <span class="type-caption text-teal" aria-hidden="true">01</span>
+        <div>
+          <p class="type-display-lg gradient-shimmer leading-none">{dict.whatWeDo.optimizationValue}</p>
+          <p class="mt-2 type-body-sm text-text-2">{dict.whatWeDo.optimization}</p>
+        </div>
+      </Card>
+    </Reveal>
+
+    <Reveal delay={2} class="lg:col-span-1">
+      <Card
+        padding="md"
+        class="card-shine flex h-full min-h-[8.5rem] flex-col justify-between border-rose/10 bg-linear-to-b from-rose/5 to-transparent"
+      >
+        <span class="type-caption text-rose" aria-hidden="true">02</span>
+        <div>
+          <p class="type-display-lg gradient-shimmer leading-none">{dict.whatWeDo.touchpointsValue}</p>
+          <p class="mt-2 type-body-sm text-text-2">{dict.whatWeDo.touchpoints}</p>
+        </div>
+      </Card>
+    </Reveal>
+
+    <!-- Flow — spans bottom right, aligns with stats -->
+    <Reveal delay={3} class="lg:col-span-2">
+      <Card
+        padding="md"
+        class="card-shine flex h-full min-h-[8.5rem] flex-col justify-center border-violet/20 bg-linear-to-r from-violet/8 via-card to-transparent"
+      >
+        <p class="type-eyebrow mb-4">{dict.whatWeDo.flow}</p>
+        <FlowPipeline steps={flowSteps} />
+      </Card>
+    </Reveal>
+  </div>
+</Section>

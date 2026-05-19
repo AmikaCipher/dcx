@@ -1,0 +1,38 @@
+---
+import Section from '../ui/Section.astro';
+import Reveal from '../ui/Reveal.astro';
+import ProblemVisual from '../illustrations/ProblemVisual.astro';
+import { cn } from '../../lib/utils';
+import type { Dictionary } from '../../lib/i18n';
+
+interface Props {
+  dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+---
+
+<Section eyebrow={dict.problem.eyebrow} title={dict.problem.title}>
+  <div class="grid items-center gap-12 lg:grid-cols-2">
+    <ol class="grid gap-4 sm:grid-cols-2">
+      {dict.problem.items.map((item, i) => (
+        <li
+          class={cn(
+            'card-shine reveal flex h-full gap-5 rounded-2xl border border-white/7 bg-card p-6 transition-luxury hover:border-violet/25 hover:bg-card-hover',
+            `reveal-delay-${i % 4}`,
+          )}
+          data-reveal
+        >
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-violet/15 text-lg font-bold text-violet-lt">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <p class="font-thai pt-1 leading-relaxed text-text-2">{item}</p>
+        </li>
+      ))}
+    </ol>
+
+    <Reveal delay={2} class="flex items-center justify-center lg:justify-end">
+      <ProblemVisual class="w-full max-w-[20rem] lg:max-w-md" />
+    </Reveal>
+  </div>
+</Section>

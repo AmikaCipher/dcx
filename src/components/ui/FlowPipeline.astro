@@ -1,0 +1,32 @@
+---
+/** Horizontal flow steps with connectors. */
+interface Props {
+  steps: string[];
+  class?: string;
+}
+
+const { steps, class: className = '' } = Astro.props;
+---
+
+<ol
+  class:list={['flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-1 list-none', className]}
+  role="list"
+  aria-label="Process flow"
+>
+  {steps.map((step, i) => (
+    <li class="flex items-center gap-2 sm:contents">
+      <span class="flex items-center gap-2 sm:inline-flex">
+        <span
+          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet/15 text-xs font-bold text-violet-lt ring-1 ring-violet/25"
+          aria-hidden="true"
+        >
+          {String(i + 1).padStart(2, '0')}
+        </span>
+        <span class="font-mono type-body-sm font-medium text-text-1">{step}</span>
+      </span>
+      {i < steps.length - 1 && (
+        <span class="hidden px-1 type-body-sm text-violet-lt/60 sm:inline" aria-hidden="true">›</span>
+      )}
+    </li>
+  ))}
+</ol>

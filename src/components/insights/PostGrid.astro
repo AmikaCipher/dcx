@@ -1,0 +1,18 @@
+---
+import BlogGrid from '../blocks/BlogGrid.astro';
+import type { PostListItem } from '../../lib/cms';
+import { mapPostsToBlogCards } from '../../lib/block-mappers';
+interface Props {
+  posts: PostListItem[];
+  emptyMessage?: string;
+}
+
+const { posts, emptyMessage } = Astro.props;
+const locale = 'en-US';
+---
+
+<BlogGrid
+  posts={mapPostsToBlogCards(posts)}
+  locale={locale}
+  emptyMessage={emptyMessage}
+/>

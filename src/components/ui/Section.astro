@@ -1,0 +1,89 @@
+---
+import Container from './Container.astro';
+import Eyebrow from './Eyebrow.astro';
+import { sectionSpacing, type SectionSpacing, type ContainerSize } from '../../lib/design-system';
+import { cn } from '../../lib/utils';
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  class?: string;
+  containerSize?: ContainerSize;
+  spacing?: SectionSpacing;
+  bordered?: boolean;
+  /**
+   * Section background rhythm:
+   * - default: flat surface
+   * - alt: subtle violet band
+   * - grid: alt + dot grid + ambient glow (use sparingly, 1–2× per page)
+   */
+  variant?: 'default' | 'alt' | 'grid';
+  /** Center header + constrain slot to the same width (FAQ, CTA strips) */
+  align?: 'left' | 'center';
+}
+
+const {
+  id,
+  eyebrow,
+  title,
+  subtitle,
+  class: className = '',
+  containerSize = 'default',
+  spacing = 'md',
+  bordered = true,
+  variant = 'default',
+  align = 'left',
+} = Astro.props;
+
+const isCentered = align === 'center';
+const proseWidth = 'max-w-2xl';
+
+const variantClass = {
+  default: 'relative',
+  alt: 'section-surface-alt relative',
+  grid: 'section-surface-alt relative overflow-hidden bg-grid-dots',
+}[variant];
+---
+
+<section
+  id={id}
+  class={cn(sectionSpacing[spacing], bordered && 'hairline-b', variantClass, className)}
+>
+  {variant === 'grid' && (
+    <>
+      <div class="section-glow section-glow--violet" aria-hidden="true"></div>
+      <div class="section-glow section-glow--rose" aria-hidden="true"></div>
+    </>
+  )}
+
+  <Container size={containerSize} class="relative z-10">
+    <div class={cn(isCentered && `${proseWidth} mx-auto w-full`)}>
+      {eyebrow && (
+        <Eyebrow class={cn('mb-4', isCentered && 'text-center')}>{eyebrow}</Eyebrow>
+      )}
+      {title && (
+        <h2
+          class={cn(
+            'type-h1 type-balance mb-4 text-text-1',
+            isCentered ? 'text-center' : 'max-w-3xl',
+          )}
+        >
+          {title}
+        </h2>
+      )}
+      {subtitle && (
+        <p
+          class={cn(
+            'font-thai type-body-lg text-text-2',
+            isCentered ? 'mb-10 text-center' : 'mb-12 max-w-2xl',
+          )}
+        >
+          {subtitle}
+        </p>
+      )}
+      <slot />
+    </div>
+  </Container>
+</section>

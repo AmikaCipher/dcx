@@ -1,0 +1,399 @@
+---
+import Button from '../ui/Button.astro';
+import ContactVisual from '../illustrations/ContactVisual.astro';
+import { resolveCta } from '../../lib/cta';
+import type { Dictionary } from '../../types/dictionary';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  dict: Dictionary;
+  lang: Lang;
+}
+
+const { dict, lang } = Astro.props;
+const {
+  fields,
+  placeholders,
+  industries,
+  companySizes,
+  primaryInterests,
+  projectTimelines,
+  formAriaLabel,
+  formSettings,
+  formMessages,
+} = dict.contact;
+const emailBtn = resolveCta(dict.contact.emailCta, lang);
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+const useTurnstile =
+  formSettings?.turnstileEnabled !== false && Boolean(turnstileSiteKey.trim());
+
+const messages = {
+  success: formMessages?.success?.trim() ?? '',
+  error: formMessages?.error?.trim() ?? '',
+  sending: formMessages?.sending?.trim() ?? '',
+  spam: formMessages?.spam?.trim() ?? '',
+  apiUnavailable: formMessages?.apiUnavailable?.trim() ?? '',
+  cmsNotConfigured: formMessages?.cmsNotConfigured?.trim() ?? '',
+};
+
+const contactTitle = dict.contact.title?.trim();
+const contactSubtitle = dict.contact.subtitle?.trim();
+const contactCta = dict.contact.cta?.trim();
+const contactCtaSub = dict.contact.ctaSub?.trim();
+const submitLabel = dict.contact.submit?.trim();
+const filterOptions = (items: string[] | undefined) => (items ?? []).filter((i) => i?.trim());
+const industryOptions = filterOptions(industries);
+const companySizeOptions = filterOptions(companySizes);
+const primaryInterestOptions = filterOptions(primaryInterests);
+const projectTimelineOptions = filterOptions(projectTimelines);
+
+const inputClass =
+  'w-full rounded-xl border border-border-2 bg-card px-4 py-3 type-body text-text-1 outline-none transition-fast placeholder:text-text-3 focus:border-violet/50 focus:ring-2 focus:ring-violet/20';
+
+const selectClass = `${inputClass} form-select`;
+---
+
+
+<section
+  id="contact"
+  class="section-padding-md hairline-b"
+  aria-labelledby={contactTitle ? 'contact-heading' : undefined}
+>
+  <div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+    {contactTitle && (
+      <h2 id="contact-heading" class="type-h1 type-balance mb-4 max-w-3xl text-text-1">
+        {contactTitle}
+      </h2>
+    )}
+    {contactSubtitle && (
+      <p class="font-thai type-body-lg mb-12 max-w-2xl text-text-2">{contactSubtitle}</p>
+    )}
+
+    <div class="grid gap-12 lg:grid-cols-5">
+      <form
+        id="contact-form"
+        class="space-y-4 lg:col-span-3"
+        method="post"
+        action="/api/contact"
+        name="contact"
+        aria-label={formAriaLabel}
+        data-locale={lang}
+        data-messages={JSON.stringify(messages)}
+        data-use-turnstile={useTurnstile ? 'true' : 'false'}
+        data-turnstile-sitekey={turnstileSiteKey}
+      >
+        {/* Honeypot — hidden from users, bots often fill "website" */}
+        <div
+          class="absolute -left-[9999px] h-px w-px overflow-hidden opacity-0"
+          aria-hidden="true"
+        >
+          <label for="contact-website">Website</label>
+          <input
+            id="contact-website"
+            type="text"
+            name="website"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+
+        <div
+          id="contact-form-status"
+          class="hidden rounded-xl border px-4 py-3 type-body-sm"
+          role="status"
+          aria-live="polite"
+        />
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="sm:col-span-2">
+            <label for="contact-name" class="mb-1.5 block type-body-sm text-text-3">
+              {fields.name}<span class="text-violet-lt" aria-hidden="true"> *</span>
+            </label>
+            <input
+              id="contact-name"
+              type="text"
+              name="name"
+              required
+              class={inputClass}
+              autocomplete="name"
+              placeholder={placeholders?.name}
+            />
+          </div>
+          <div>
+            <label for="contact-email" class="mb-1.5 block type-body-sm text-text-3">
+              {fields.email}<span class="text-violet-lt" aria-hidden="true"> *</span>
+            </label>
+            <input
+              id="contact-email"
+              type="email"
+              name="email"
+              required
+              class={inputClass}
+              autocomplete="email"
+              placeholder={placeholders?.email}
+            />
+          </div>
+          <div>
+            <label for="contact-phone" class="mb-1.5 block type-body-sm text-text-3">{fields.phone}</label>
+            <input
+              id="contact-phone"
+              type="tel"
+              name="phone"
+              class={inputClass}
+              autocomplete="tel"
+              placeholder={placeholders?.phone}
+            />
+          </div>
+          <div>
+            <label for="contact-company" class="mb-1.5 block type-body-sm text-text-3">{fields.company}</label>
+            <input
+              id="contact-company"
+              type="text"
+              name="company"
+              class={inputClass}
+              autocomplete="organization"
+              placeholder={placeholders?.company}
+            />
+          </div>
+          <div>
+            <label for="contact-title" class="mb-1.5 block type-body-sm text-text-3">{fields.jobTitle}</label>
+            <input
+              id="contact-title"
+              type="text"
+              name="title"
+              class={inputClass}
+              autocomplete="organization-title"
+              placeholder={placeholders?.jobTitle}
+            />
+          </div>
+          <div>
+            <label for="contact-industry" class="mb-1.5 block type-body-sm text-text-3">{fields.industry}</label>
+            <select id="contact-industry" name="industry" class={selectClass}>
+              {industryOptions.map((i) => (
+                <option value={i}>{i}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label for="contact-company-size" class="mb-1.5 block type-body-sm text-text-3">
+              {fields.companySize}
+            </label>
+            <select id="contact-company-size" name="companySize" class={selectClass}>
+              {companySizeOptions.map((o) => (
+                <option value={o}>{o}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label for="contact-primary-interest" class="mb-1.5 block type-body-sm text-text-3">
+              {fields.primaryInterest}
+            </label>
+            <select id="contact-primary-interest" name="primaryInterest" class={selectClass}>
+              {primaryInterestOptions.map((o) => (
+                <option value={o}>{o}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label for="contact-project-timeline" class="mb-1.5 block type-body-sm text-text-3">
+              {fields.projectTimeline}
+            </label>
+            <select id="contact-project-timeline" name="projectTimeline" class={selectClass}>
+              {projectTimelineOptions.map((o) => (
+                <option value={o}>{o}</option>
+              ))}
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="contact-current-systems" class="mb-1.5 block type-body-sm text-text-3">
+              {fields.currentSystems}
+            </label>
+            <input
+              id="contact-current-systems"
+              type="text"
+              name="currentSystems"
+              class={inputClass}
+              placeholder={placeholders?.currentSystems}
+            />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="contact-brief" class="mb-1.5 block type-body-sm text-text-3">{fields.brief}</label>
+            <textarea
+              id="contact-brief"
+              name="brief"
+              rows={5}
+              class={`${inputClass} resize-none`}
+              placeholder={placeholders?.brief}
+            />
+          </div>
+        </div>
+
+        {useTurnstile && (
+          <div id="contact-turnstile" class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="dark" />
+        )}
+
+        {submitLabel && (
+          <Button type="submit" size="lg" id="contact-submit">
+            {submitLabel}
+          </Button>
+        )}
+      </form>
+
+      {(contactCtaSub || contactCta || emailBtn) && (
+        <aside
+          class="contact-cta card-shine relative flex flex-col gap-5 overflow-hidden rounded-card border border-teal/20 bg-linear-to-br from-teal/8 via-card to-violet/10 p-8 lg:col-span-2 lg:min-h-full"
+          aria-label="Contact callout"
+        >
+          <div
+            class="pointer-events-none absolute inset-0 bg-grid-dots opacity-30"
+            aria-hidden="true"
+          />
+          <div
+            class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-teal/15 blur-3xl"
+            aria-hidden="true"
+          />
+          <div
+            class="pointer-events-none absolute -bottom-12 -left-12 h-40 w-40 rounded-full bg-violet/15 blur-3xl"
+            aria-hidden="true"
+          />
+
+          <div class="relative z-10 text-center lg:text-left">
+            {contactCtaSub && <p class="type-eyebrow mb-3 text-teal">{contactCtaSub}</p>}
+            {contactCta && <p class="type-h2 type-balance text-text-1">{contactCta}</p>}
+          </div>
+
+          <ContactVisual class="relative z-10 mx-auto shrink-0 lg:mx-0" />
+
+          {emailBtn && (
+            <div class="relative z-10 mt-auto w-full">
+              <a
+                href={emailBtn.href}
+                class="group flex w-full items-center justify-center gap-2.5 rounded-full border border-teal/35 bg-teal/10 px-6 py-3.5 text-[0.9375rem] font-semibold text-teal backdrop-blur-sm transition-luxury hover:scale-[1.02] hover:border-teal/55 hover:bg-teal/20 hover:shadow-[0_0_24px_rgba(25,201,164,0.15)] focus-ring"
+              >
+                <svg
+                  class="h-5 w-5 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span class="truncate">{emailBtn.label}</span>
+                <span class="text-teal/70 transition-luxury group-hover:translate-x-0.5" aria-hidden="true">
+                  →
+                </span>
+              </a>
+            </div>
+          )}
+        </aside>
+      )}
+    </div>
+  </div>
+</section>
+
+{useTurnstile && (
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
+)}
+
+<script>
+  const form = document.getElementById('contact-form');
+  if (!(form instanceof HTMLFormElement)) {
+    // Not on a page with the contact section
+  } else {
+  const statusEl = document.getElementById('contact-form-status');
+  const submitBtn = document.getElementById('contact-submit');
+  const messages = JSON.parse(form.dataset.messages ?? '{}') as Record<string, string>;
+  const useTurnstile = form.dataset.useTurnstile === 'true';
+  const formStartedAt = Date.now();
+
+  function showStatus(kind: 'success' | 'error' | 'spam', text: string) {
+    if (!(statusEl instanceof HTMLElement)) return;
+    statusEl.textContent = text;
+    statusEl.classList.remove('hidden', 'border-violet/30', 'bg-violet-muted', 'text-violet-lt', 'border-red-500/30', 'bg-red-500/10', 'text-red-200');
+    if (kind === 'success') {
+      statusEl.classList.add('border-violet/30', 'bg-violet-muted', 'text-violet-lt');
+    } else {
+      statusEl.classList.add('border-red-500/30', 'bg-red-500/10', 'text-red-200');
+    }
+    statusEl.classList.remove('hidden');
+  }
+
+  function getTurnstileToken(): string | undefined {
+    const input = form.querySelector<HTMLInputElement>('input[name="cf-turnstile-response"]');
+    return input?.value || undefined;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    if (submitBtn instanceof HTMLButtonElement) {
+      submitBtn.disabled = true;
+    }
+    showStatus('success', messages.sending ?? 'Sending…');
+
+    const fd = new FormData(form);
+    const body = {
+      name: String(fd.get('name') ?? ''),
+      email: String(fd.get('email') ?? ''),
+      phone: String(fd.get('phone') ?? '') || undefined,
+      company: String(fd.get('company') ?? '') || undefined,
+      title: String(fd.get('title') ?? '') || undefined,
+      industry: String(fd.get('industry') ?? '') || undefined,
+      companySize: String(fd.get('companySize') ?? '') || undefined,
+      primaryInterest: String(fd.get('primaryInterest') ?? '') || undefined,
+      projectTimeline: String(fd.get('projectTimeline') ?? '') || undefined,
+      currentSystems: String(fd.get('currentSystems') ?? '') || undefined,
+      brief: String(fd.get('brief') ?? '') || undefined,
+      locale: form.dataset.locale ?? 'en',
+      website: String(fd.get('website') ?? ''),
+      _formStartedAt: formStartedAt,
+      turnstileToken: useTurnstile ? getTurnstileToken() : undefined,
+    };
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+        warning?: string;
+      };
+
+      if (res.ok && data.ok) {
+        const successText =
+          data.warning === 'email_failed'
+            ? `${messages.success ?? 'Saved.'} (Email notification could not be sent.)`
+            : (messages.success ?? 'Sent.');
+        showStatus('success', successText);
+        form.reset();
+        const ts = (window as unknown as { turnstile?: { reset: () => void } }).turnstile;
+        if (useTurnstile && ts) ts.reset();
+      } else if (data.error === 'spam') {
+        showStatus('spam', messages.spam ?? 'Could not verify.');
+        const ts = (window as unknown as { turnstile?: { reset: () => void } }).turnstile;
+        if (useTurnstile && ts) ts.reset();
+      } else if (data.error === 'cms_not_configured') {
+        showStatus('error', messages.cmsNotConfigured ?? messages.error ?? 'Failed.');
+      } else {
+        showStatus('error', messages.error ?? 'Failed.');
+      }
+    } catch {
+      showStatus('error', messages.apiUnavailable ?? messages.error ?? 'Failed.');
+    } finally {
+      if (submitBtn instanceof HTMLButtonElement) {
+        submitBtn.disabled = false;
+      }
+    }
+  });
+  }
+</script>

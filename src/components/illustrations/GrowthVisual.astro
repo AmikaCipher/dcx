@@ -1,0 +1,71 @@
+---
+/**
+ * Connected growth pipeline — CSS + inline SVG (aligned with Problem section style).
+ */
+interface Props {
+  class?: string;
+  flowLabel?: string;
+}
+
+const { class: className = '', flowLabel = 'Data → AI → Action → Revenue' } = Astro.props;
+
+const stages = [
+  { color: '#6d43f5', label: '01' },
+  { color: '#9b7bff', label: '02' },
+  { color: '#19c9a4', label: '03' },
+  { color: '#f04f7e', label: '04' },
+];
+---
+
+<div class:list={['growth-visual relative w-full', className]} aria-hidden="true">
+  <div class="growth-visual-glow pointer-events-none absolute inset-0 rounded-2xl"></div>
+
+  <div class="relative overflow-hidden rounded-2xl border border-white/8 bg-card/80 p-5 backdrop-blur-sm">
+    <!-- Rising metrics + connected spine -->
+    <div class="flex gap-4">
+      <div class="relative flex w-8 shrink-0 flex-col items-center py-1">
+        <div
+          class="absolute bottom-4 top-4 w-0.5 rounded-full bg-linear-to-b from-violet via-teal to-rose opacity-60"
+        ></div>
+        {stages.map((stage) => (
+          <span
+            class="relative z-10 mb-6 flex h-7 w-7 items-center justify-center rounded-full text-[10px] font-bold text-white last:mb-0"
+            style={`background: ${stage.color}; box-shadow: 0 0 12px ${stage.color}55`}
+          >
+            {stage.label}
+          </span>
+        ))}
+      </div>
+
+      <div class="flex min-w-0 flex-1 flex-col justify-end">
+        <div class="mb-4 flex h-28 items-end gap-2">
+          <span class="w-[14%] rounded-t-md bg-violet/35" style="height: 38%"></span>
+          <span class="w-[14%] rounded-t-md bg-violet-lt/45" style="height: 52%"></span>
+          <span class="w-[14%] rounded-t-md bg-teal/40" style="height: 68%"></span>
+          <span class="w-[14%] rounded-t-md bg-teal/55" style="height: 82%"></span>
+          <span class="w-[14%] rounded-t-md bg-rose/45" style="height: 100%"></span>
+        </div>
+
+        <svg class="h-12 w-full" viewBox="0 0 280 48" fill="none" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="growth-curve" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#6d43f5" />
+              <stop offset="50%" stop-color="#19c9a4" />
+              <stop offset="100%" stop-color="#f04f7e" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 40 C40 38, 60 32, 90 28 S150 18, 200 12 S250 6, 280 4"
+            stroke="url(#growth-curve)"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <circle cx="280" cy="4" r="4" fill="#19c9a4" />
+        </svg>
+      </div>
+    </div>
+
+    <p class="mt-4 text-center font-mono type-caption text-text-3">{flowLabel}</p>
+  </div>
+</div>

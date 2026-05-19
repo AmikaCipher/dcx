@@ -1,0 +1,82 @@
+---
+/**
+ * Testimonials — accessible quote grid with attribution.
+ */
+import Section from '../ui/Section.astro';
+import Card from '../ui/Card.astro';
+import type { TestimonialItem } from '../../types/blocks';
+import { cn } from '../../lib/utils';
+import type { SectionSpacing } from '../../lib/design-system';
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  testimonials: TestimonialItem[];
+  columns?: 1 | 2 | 3;
+  spacing?: SectionSpacing;
+  class?: string;
+}
+
+const {
+  id,
+  eyebrow,
+  title,
+  subtitle,
+  testimonials,
+  columns = 3,
+  spacing = 'md',
+  class: className = '',
+} = Astro.props;
+
+const columnClass = {
+  1: 'max-w-2xl mx-auto',
+  2: 'sm:grid-cols-2',
+  3: 'sm:grid-cols-2 lg:grid-cols-3',
+}[columns];
+---
+
+<Section id={id} eyebrow={eyebrow} title={title} subtitle={subtitle} spacing={spacing} class={className}>
+  <ul class={cn('grid gap-6 list-none', columnClass)} role="list">
+    {testimonials.map((item) => (
+      <li>
+        <figure class="h-full">
+          <Card variant="glass" padding="lg" class="flex h-full flex-col">
+            <blockquote class="type-body-lg mb-6 flex-1 text-text-1">
+              <p>“{item.quote}”</p>
+            </blockquote>
+            <figcaption class="flex items-center gap-3 border-t border-border pt-5">
+              {item.avatarSrc ? (
+                <img
+                  src={item.avatarSrc}
+                  alt={item.avatarAlt ?? ''}
+                  width={40}
+                  height={40}
+                  class="h-10 w-10 rounded-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <span
+                  class="flex h-10 w-10 items-center justify-center rounded-full bg-violet-muted type-body-sm font-semibold text-violet-lt"
+                  aria-hidden="true"
+                >
+                  {item.author.charAt(0)}
+                </span>
+              )}
+              <div>
+                <cite class="type-body-sm font-semibold not-italic text-text-1">{item.author}</cite>
+                {(item.role || item.company) && (
+                  <p class="type-body-sm text-text-3">
+                    {[item.role, item.company].filter(Boolean).join(' · ')}
+                  </p>
+                )}
+              </div>
+            </figcaption>
+          </Card>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</Section>

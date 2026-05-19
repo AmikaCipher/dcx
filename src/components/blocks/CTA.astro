@@ -1,0 +1,88 @@
+---
+/**
+ * CTA — call-to-action band (centered or split layout).
+ */
+import Container from '../ui/Container.astro';
+import Button from '../ui/Button.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import type { ActionLink } from '../../types/blocks';
+import { cn } from '../../lib/utils';
+import type { SectionSpacing } from '../../lib/design-system';
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  primaryCta: ActionLink;
+  secondaryCta?: ActionLink;
+  layout?: 'centered' | 'split';
+  spacing?: SectionSpacing;
+  class?: string;
+}
+
+const {
+  id,
+  eyebrow,
+  title,
+  subtitle,
+  primaryCta,
+  secondaryCta,
+  layout = 'centered',
+  spacing = 'md',
+  class: className = '',
+} = Astro.props;
+
+const spacingClass = {
+  sm: 'section-padding-sm',
+  md: 'section-padding-md',
+  lg: 'section-padding-lg',
+  xl: 'section-padding-xl',
+}[spacing];
+---
+
+<section
+  id={id}
+  class={cn('relative overflow-hidden hairline-b', spacingClass, className)}
+  aria-labelledby={id ? `${id}-title` : undefined}
+>
+  <div class="pointer-events-none absolute inset-0 glow-violet opacity-40" aria-hidden="true"></div>
+
+  <Container>
+    <div
+      class={cn(
+        'relative rounded-2xl border border-border-2 bg-card/80 p-8 backdrop-blur-xl md:p-12',
+        layout === 'centered' && 'text-center',
+        layout === 'split' && 'lg:flex lg:items-center lg:justify-between lg:gap-12 lg:text-left',
+      )}
+    >
+      <div class={cn(layout === 'centered' && 'mx-auto max-w-2xl')}>
+        {eyebrow && <Eyebrow class="mb-4">{eyebrow}</Eyebrow>}
+        <h2 id={id ? `${id}-title` : undefined} class="type-h1 type-balance mb-4 text-text-1">
+          {title}
+        </h2>
+        {subtitle && (
+          <p class="font-thai type-body-lg text-text-2">{subtitle}</p>
+        )}
+      </div>
+
+      <div
+        class={cn(
+          'mt-8 flex flex-wrap gap-4',
+          layout === 'centered' && 'justify-center',
+          layout === 'split' && 'mt-8 shrink-0 lg:mt-0',
+        )}
+      >
+        <Button href={primaryCta.href} size="lg" variant={primaryCta.variant ?? 'primary'}>
+          {primaryCta.label}
+        </Button>
+        {secondaryCta && (
+          <Button href={secondaryCta.href} size="lg" variant={secondaryCta.variant ?? 'secondary'}>
+            {secondaryCta.label}
+          </Button>
+        )}
+      </div>
+    </div>
+    <slot />
+  </Container>
+</section>

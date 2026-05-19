@@ -1,0 +1,188 @@
+---
+import Container from '../ui/Container.astro';
+import Button from '../ui/Button.astro';
+import BlogGrid from '../blocks/BlogGrid.astro';
+import ArticleShare from './ArticleShare.astro';
+import { formatDate } from '../../lib/utils';
+import { formatReadingTimeLabel } from '../../lib/readingTime';
+import { useTranslatedPath } from '../../i18n/ui';
+import type { PostDetail } from '../../types/post';
+import type { PostListItem } from '../../lib/cms';
+import { resolveCta } from '../../lib/cta';
+import { getInsightsNavLabel } from '../../lib/nav';
+import type { Dictionary } from '../../types/dictionary';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  post: PostDetail;
+  related: PostListItem[];
+  dict: Dictionary;
+  lang: Lang;
+  shareUrl: string;
+}
+
+const { post, related, dict, lang, shareUrl } = Astro.props;
+const t = useTranslatedPath(lang);
+const locale = 'en-US';
+const categoryHref = t(`/insights/${post.category}`);
+const insightsHref = t('/insights');
+const categoryName = post.categoryLabel ?? post.category;
+
+const labels = dict.article;
+const articleCta = resolveCta(labels.cta, lang);
+const insightsLabel = getInsightsNavLabel(dict);
+const readingLabel = formatReadingTimeLabel(labels.readingTime, post.readingMinutes);
+const backToCategory = labels.backToCategory.replace('{category}', categoryName);
+
+const shareLabels = {
+  share: labels.share,
+  copyLink: labels.copyLink,
+  copied: labels.copied,
+  shareOnLinkedIn: labels.shareOnLinkedIn,
+  shareOnX: labels.shareOnX,
+  nativeShare: labels.nativeShare,
+};
+
+---
+
+<article class="section-padding-md" itemscope itemtype="https://schema.org/BlogPosting">
+  <Container size="content">
+    <nav class="mb-8 flex flex-wrap items-center justify-between gap-4" aria-label="Breadcrumb">
+      <ol class="flex flex-wrap items-center gap-2 type-body-sm text-text-3">
+        <li><a href={t('/')} class="hover-link">{labels.home}</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href={insightsHref} class="hover-link">{insightsLabel}</a></li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a href={categoryHref} class="hover-link capitalize">{categoryName}</a>
+        </li>
+      </ol>
+      <a href={categoryHref} class="type-body-sm text-violet-lt hover-link shrink-0">
+        {backToCategory}
+      </a>
+    </nav>
+
+    <header class="mb-10">
+      <a
+        href={categoryHref}
+        class="type-eyebrow mb-3 inline-block capitalize text-violet-lt hover-link"
+      >
+        {categoryName}
+      </a>
+      <h1 class="type-display-lg type-balance mb-6 text-text-1" itemprop="headline">
+        {post.title}
+      </h1>
+
+      <div class="flex flex-col gap-6 border-b border-border pb-8 sm:flex-row sm:items-end sm:justify-between">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
+          <time
+            class="type-body-sm text-text-3"
+            datetime={post.date.toISOString()}
+            itemprop="datePublished"
+          >
+            {formatDate(post.date, locale)}
+          </time>
+          <span class="hidden text-text-3 sm:inline" aria-hidden="true">·</span>
+          <span class="type-body-sm text-text-3">{readingLabel}</span>
+          {post.author && (
+            <>
+              <span class="hidden text-text-3 sm:inline" aria-hidden="true">·</span>
+              <div
+                class="flex items-center gap-3"
+                itemprop="author"
+                itemscope
+                itemtype="https://schema.org/Person"
+              >
+                {post.author.image && (
+                  <img
+                    src={post.author.image}
+                    alt={post.author.imageAlt ?? ''}
+                    width={40}
+                    height={40}
+                    class="h-10 w-10 rounded-full object-cover"
+                    loading="lazy"
+                    itemprop="image"
+                  />
+                )}
+                <div>
+                  <span class="type-body-sm font-medium text-text-1" itemprop="name">
+                    {post.author.name}
+                  </span>
+                  {post.author.role && (
+                    <p class="type-body-sm text-text-3" itemprop="jobTitle">{post.author.role}</p>
+                  )}
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+        <ArticleShare url={shareUrl} title={post.title} labels={shareLabels} />
+      </div>
+    </header>
+
+    {post.image && (
+      <figure class="mb-10">
+        <img
+          src={post.image}
+          alt={post.imageAlt ?? post.title}
+          width={1400}
+          height={788}
+          class="w-full rounded-card object-cover"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          itemprop="image"
+        />
+      </figure>
+    )}
+
+    <p class="font-thai type-body-lg mb-10 text-text-2" itemprop="description">{post.excerpt}</p>
+
+    <div class="prose-wrapper" itemprop="articleBody">
+      <slot name="body" />
+    </div>
+
+    <footer class="mt-12 flex flex-col gap-6 border-t border-border pt-10 sm:flex-row sm:items-center sm:justify-between">
+      <p class="type-body-sm text-text-3">{labels.sharePrompt}</p>
+      <ArticleShare url={shareUrl} title={post.title} labels={shareLabels} class="sm:items-start" />
+    </footer>
+
+    <aside
+      class="mt-16 rounded-card border border-violet/20 bg-violet-muted p-8 text-center md:p-10"
+      aria-label={labels.ctaTitle}
+    >
+      <h2 class="type-h2 mb-3 text-text-1">{labels.ctaTitle}</h2>
+      <p class="font-thai type-body mb-6 text-text-2">{labels.ctaSubtitle}</p>
+      {articleCta && (
+        <Button href={articleCta.href} size="lg">{articleCta.label}</Button>
+      )}
+    </aside>
+  </Container>
+
+  {related.length > 0 && (
+    <section class="hairline-b section-padding-md mt-8" aria-labelledby="related-heading">
+      <Container>
+        <h2 id="related-heading" class="type-h2 mb-2 text-text-1">{labels.related}</h2>
+        <p class="font-thai type-body mb-8 max-w-2xl text-text-2">{labels.relatedSubtitle}</p>
+        <BlogGrid
+          posts={related.map((p) => ({
+            title: p.title,
+            excerpt: p.excerpt,
+            date: p.date,
+            category: p.category,
+            href: p.href,
+            imageSrc: p.image,
+          }))}
+          locale={locale}
+          columns={3}
+        />
+      </Container>
+    </section>
+  )}
+</article>
+
+<style>
+  .prose-wrapper :global(.prose-dcx) {
+    max-width: none;
+  }
+</style>

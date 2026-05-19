@@ -1,0 +1,19 @@
+---
+import { containerWidths, type ContainerSize } from '../../lib/design-system';
+import { cn } from '../../lib/utils';
+
+interface Props {
+  class?: string;
+  size?: ContainerSize;
+  /** Tighter horizontal padding on mobile */
+  pad?: 'default' | 'loose';
+}
+
+const { class: className = '', size = 'default', pad = 'default' } = Astro.props;
+
+const padding = pad === 'loose' ? 'px-6 sm:px-10 lg:px-12' : 'px-5 sm:px-8 lg:px-10';
+---
+
+<div class={cn('mx-auto w-full', containerWidths[size], padding, className)}>
+  <slot />
+</div>

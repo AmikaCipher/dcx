@@ -1,0 +1,165 @@
+---
+/**
+ * Hero — full-viewport intro with optional stats, tags, and background.
+ */
+import Container from '../ui/Container.astro';
+import Button from '../ui/Button.astro';
+import Badge from '../ui/Badge.astro';
+import type { ActionLink, HeroStat } from '../../types/blocks';
+import { cn } from '../../lib/utils';
+import type { ButtonSize } from '../../lib/design-system';
+
+interface Props {
+  id?: string;
+  badge?: string;
+  title?: string;
+  /** Highlighted phrase (serif gradient) — omit to show full title as-is */
+  titleAccent?: string;
+  subtitle?: string;
+  tags?: string[];
+  primaryCta?: ActionLink;
+  secondaryCta?: ActionLink;
+  stats?: HeroStat[];
+  backgroundImage?: string;
+  backgroundAlt?: string;
+  minHeight?: 'screen' | 'tall' | 'auto';
+  containerSize?: 'default' | 'wide' | 'full';
+  ctaSize?: ButtonSize;
+  class?: string;
+}
+
+const {
+  id,
+  badge,
+  title = '',
+  titleAccent,
+  subtitle,
+  tags = [],
+  primaryCta,
+  secondaryCta,
+  stats = [],
+  backgroundImage = '/images/hero-bg.webp',
+  backgroundAlt = '',
+  minHeight = 'screen',
+  containerSize = 'wide',
+  ctaSize = 'lg',
+  class: className = '',
+} = Astro.props;
+
+const minHeights = {
+  screen: 'min-h-[90vh]',
+  tall: 'min-h-[75vh]',
+  auto: 'min-h-0',
+};
+
+const hasTitle = Boolean(title?.trim() || titleAccent?.trim());
+const showAccent = Boolean(titleAccent?.trim() && title?.trim());
+const titleLead = showAccent ? title : null;
+---
+
+<section
+  id={id}
+  class={cn('relative flex items-center overflow-hidden bg-grid-dots', minHeights[minHeight], className)}
+  aria-labelledby={id ? `${id}-heading` : undefined}
+>
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div class="absolute -right-40 -top-40 h-[600px] w-[600px] glow-violet"></div>
+    <div class="absolute -bottom-32 -left-32 h-[400px] w-[400px] glow-rose"></div>
+    {backgroundImage && (
+      <img
+        src={backgroundImage}
+        alt={backgroundAlt}
+        class="absolute inset-0 h-full w-full object-cover opacity-[0.18]"
+        loading="eager"
+        fetchpriority="high"
+        width={1920}
+        height={1080}
+        sizes="100vw"
+        decoding="async"
+      />
+    )}
+  </div>
+
+  <Container size={containerSize} class="relative z-10 section-padding-md">
+    <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <div>
+        {badge && <Badge class="mb-8 animate-fade-up">{badge}</Badge>}
+
+        {hasTitle && (
+          <h1
+            id={id ? `${id}-heading` : undefined}
+            class="type-display-xl type-balance mb-6 max-w-4xl text-white animate-fade-up animate-delay-1"
+          >
+            {showAccent ? (
+              <>
+                {titleLead}{' '}
+                <span class="type-serif-accent gradient-text">{titleAccent}</span>
+              </>
+            ) : (
+              title
+            )}
+          </h1>
+        )}
+
+        {subtitle && (
+          <p class="font-thai type-body-lg mb-10 max-w-2xl text-text-2 animate-fade-up animate-delay-2">
+            {subtitle}
+          </p>
+        )}
+
+        {tags.length > 0 && (
+          <ul class="mb-10 flex flex-wrap gap-2 animate-fade-up animate-delay-2" role="list">
+            {tags.filter((tag) => tag?.trim()).map((tag) => (
+              <li class="rounded-pill border border-border-2 bg-white/[0.03] px-4 py-1.5 type-body-sm text-text-2 transition-fast hover:border-border-accent hover:text-text-1">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {(primaryCta || secondaryCta) && (
+          <div class="flex flex-wrap items-center gap-4 animate-fade-up animate-delay-3">
+            {primaryCta && (
+              <Button href={primaryCta.href} size={ctaSize} variant={primaryCta.variant ?? 'primary'}>
+                {primaryCta.label}
+              </Button>
+            )}
+            {secondaryCta && (
+              <Button href={secondaryCta.href} size={ctaSize} variant={secondaryCta.variant ?? 'secondary'}>
+                {secondaryCta.label}
+              </Button>
+            )}
+          </div>
+        )}
+      </div>
+
+      <div class="flex flex-col items-stretch gap-6 lg:items-end animate-fade-up animate-delay-2">
+        <div class="hidden w-full max-w-md lg:block">
+          <slot name="visual" />
+        </div>
+
+        {stats.length > 0 && (
+          <div
+            class="flex w-full max-w-md flex-row flex-wrap items-end justify-between gap-x-8 gap-y-4 rounded-2xl border border-border bg-card/50 px-6 py-5 backdrop-blur-sm"
+            role="list"
+            aria-label="Key metrics"
+          >
+            {stats.map((stat) => (
+              <div role="listitem" class="min-w-[6.5rem]">
+                {stat.label?.trim() && <p class="type-caption mb-1 text-text-3">{stat.label}</p>}
+                {stat.value?.trim() && (
+                  <p class="type-display-lg gradient-shimmer leading-none">{stat.value}</p>
+                )}
+                {stat.description?.trim() && (
+                  <p class="type-body-sm mt-1 text-text-2">{stat.description}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+
+    <slot />
+  </Container>
+</section>

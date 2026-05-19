@@ -1,0 +1,38 @@
+---
+/**
+ * BlogGrid — responsive grid of BlogCard components.
+ */
+import BlogCard from './BlogCard.astro';
+import type { BlogCardData } from '../../types/blocks';
+import { cn } from '../../lib/utils';
+
+interface Props {
+  posts: BlogCardData[];
+  locale?: string;
+  columns?: 2 | 3;
+  emptyMessage?: string;
+  class?: string;
+}
+
+const {
+  posts,
+  locale = 'en-US',
+  columns = 3,
+  emptyMessage = 'No posts yet.',
+  class: className = '',
+} = Astro.props;
+
+const columnClass = columns === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3';
+---
+
+{posts.length > 0 ? (
+  <ul class={cn('grid gap-6 list-none', columnClass, className)} role="list">
+    {posts.map((post) => (
+      <li class="h-full">
+        <BlogCard post={post} locale={locale} />
+      </li>
+    ))}
+  </ul>
+) : (
+  <p class="py-16 text-center type-body text-text-3" role="status">{emptyMessage}</p>
+)}

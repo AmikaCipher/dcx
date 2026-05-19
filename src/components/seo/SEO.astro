@@ -1,0 +1,94 @@
+---
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  canonical?: string;
+  lang?: Lang;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  /** og:title — defaults to `title` (use shorter headline for articles) */
+  socialTitle?: string;
+  favicon?: string;
+}
+
+const {
+  title,
+  description,
+  image = '/logo.png',
+  imageAlt,
+  imageWidth = 1200,
+  imageHeight = 630,
+  canonical,
+  lang = 'en',
+  noindex = false,
+  type = 'website',
+  socialTitle,
+  favicon,
+} = Astro.props;
+
+const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://dcxsystem.com';
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site).href;
+const ogImage = image.startsWith('http') ? image : new URL(image, site).href;
+const faviconHref = favicon
+  ? favicon.startsWith('http')
+    ? favicon
+    : new URL(favicon, site).href
+  : new URL('/favicon.svg', site).href;
+const ogTitle = socialTitle ?? title;
+const ogLocale = 'en_US';
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href={faviconHref} />
+<link rel="canonical" href={canonicalUrl} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+{!noindex && type === 'article' && (
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+)}
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="generator" content={Astro.generator} />
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:title" content={ogTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content={String(imageWidth)} />
+<meta property="og:image:height" content={String(imageHeight)} />
+{imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+<meta property="og:locale" content={ogLocale} />
+<meta property="og:site_name" content="DCX System" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={ogTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+{imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap"
+  rel="stylesheet"
+/>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'DCX System',
+  url: site,
+  logo: new URL('/logo.png', site).href,
+  description,
+})} />

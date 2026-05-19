@@ -1,0 +1,66 @@
+---
+import Card from '../ui/Card.astro';
+import type { BlogCardData } from '../../types/blocks';
+import { formatDate, cn } from '../../lib/utils';
+
+interface Props {
+  post: BlogCardData;
+  locale?: string;
+  class?: string;
+}
+
+const { post, locale = 'en-US', class: className = '' } = Astro.props;
+
+const dateValue = typeof post.date === 'string' ? new Date(post.date) : post.date;
+const formattedDate = formatDate(dateValue, locale);
+---
+
+{post.href ? (
+  <a
+    href={post.href}
+    class={cn('block h-full focus-ring rounded-card', className)}
+    aria-label={`Read: ${post.title}`}
+  >
+    <Card as="article" variant="default" padding="md" class="h-full">
+      {post.imageSrc && (
+        <img
+          src={post.imageSrc}
+          alt={post.imageAlt ?? ''}
+          class="mb-4 aspect-[16/9] w-full rounded-lg object-cover"
+          loading="lazy"
+          decoding="async"
+          width={640}
+          height={360}
+        />
+      )}
+      <div class="mb-3 flex items-center gap-3 type-body-sm text-text-3">
+        <time datetime={dateValue.toISOString()}>{formattedDate}</time>
+        {post.category && (
+          <span class="rounded-pill bg-violet-muted px-2.5 py-0.5 type-caption normal-case tracking-normal text-violet-lt">
+            {post.category}
+          </span>
+        )}
+      </div>
+      <h3 class="type-h4 mb-3 text-text-1">{post.title}</h3>
+      <p class="font-thai type-body-sm text-text-2 line-clamp-4">{post.excerpt}</p>
+      <span class="mt-4 inline-block type-body-sm font-medium text-violet-lt" aria-hidden="true">
+        Read more →
+      </span>
+    </Card>
+  </a>
+) : (
+  <article class={cn('h-full', className)}>
+    <Card as="article" variant="default" padding="md" class="h-full">
+      <div class="mb-3 flex items-center gap-3 type-body-sm text-text-3">
+        <time datetime={dateValue.toISOString()}>{formattedDate}</time>
+        {post.category && (
+          <span class="rounded-pill bg-violet-muted px-2.5 py-0.5 type-caption normal-case tracking-normal text-violet-lt">
+            {post.category}
+          </span>
+        )}
+      </div>
+      <h3 class="type-h4 mb-3 text-text-1">{post.title}</h3>
+      <p class="font-thai type-body-sm text-text-2 line-clamp-4">{post.excerpt}</p>
+    </Card>
+  </article>
+)}

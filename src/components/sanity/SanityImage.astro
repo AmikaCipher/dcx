@@ -1,0 +1,49 @@
+---
+/**
+ * Optimized Sanity image — responsive srcset, auto format via CDN.
+ */
+import { urlForImage, srcSetForImage } from '../../lib/sanity/image';
+import type { SanityImage } from '../../types/sanity';
+import { cn } from '../../lib/utils';
+
+interface Props {
+  image?: SanityImage | null;
+  alt?: string;
+  width?: number;
+  height?: number;
+  sizes?: string;
+  class?: string;
+  priority?: boolean;
+  widths?: number[];
+}
+
+const {
+  image,
+  alt,
+  width = 1200,
+  height,
+  sizes = '(max-width: 768px) 100vw, 50vw',
+  class: className = '',
+  priority = false,
+  widths = [400, 640, 960, 1200],
+} = Astro.props;
+
+const resolvedAlt = alt ?? image?.alt ?? '';
+const src = urlForImage(image, { width, height, fit: height ? 'crop' : 'max' });
+const srcset = srcSetForImage(image, widths, { fit: height ? 'crop' : 'max', height });
+---
+
+{src && (
+  <img
+    src={src}
+    srcset={srcset}
+    sizes={sizes}
+    alt={resolvedAlt}
+    width={width}
+    height={height}
+    class={cn('h-auto w-full', className)}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding="async"
+  />
+)}

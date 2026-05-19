@@ -1,0 +1,18 @@
+---
+import FAQBlock from '../blocks/FAQ.astro';
+import { mapFAQItems } from '../../lib/block-mappers';
+import type { Dictionary } from '../../lib/i18n';
+
+interface Props {
+  dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+---
+
+<FAQBlock
+  eyebrow={dict.faq.eyebrow}
+  title={dict.faq.title}
+  subtitle={dict.faq.subtitle}
+  items={mapFAQItems(dict)}
+/>
